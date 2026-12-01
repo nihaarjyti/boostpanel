@@ -849,8 +849,90 @@ function saveSettings(s){ localStorage.setItem(LS_SETTINGS, JSON.stringify(s)); 
 function getApiKey(){ return (getSettings().apiKey || "").trim(); }
 function getApiUrl(){ return (getSettings().apiUrl || API_URL).trim(); }
 function getProxyUrl(){ return (getSettings().proxyUrl || "").trim(); }
+const DEFAULT_SERVICES = [
+  {id: 8536, providerServiceId: "8536", platform: "Instagram", name: "Instagram Views | All Links | 1M/Hour's | Lifetime Refilll | Highly Recommended", rate: 0.1294, price: 0.2, min: 100, max: 2147483647, active: true},
+  {id: 8717, providerServiceId: "8717", platform: "Instagram", name: "Instagram Likes | 15+ Posts & DP | 500K/Day | Lifetime Refill | Recommended", rate: 23.8155, price: 35.73, min: 10, max: 1000000, active: true},
+  {id: 8537, providerServiceId: "8537", platform: "Instagram", name: "Instagram Followers | 5+ Posts Old Accounts | 500k/Day | Lifetime Refilll | Reliable & Trusted", rate: 390.0, price: 585.0, min: 10, max: 2000, active: true},
+  {id: 9702, providerServiceId: "9702", platform: "Instagram", name: "Instagram Followers | Old Accounts | 200K/Day | Lifetime Refill | Ultimate", rate: 461.4286, price: 692.15, min: 10, max: 10000, active: true},
+  {id: 9640, providerServiceId: "9640", platform: "Instagram", name: "Instagram Random Comments | 100% Real Accounts | 10K/Day | No Refilll", rate: 37.4102, price: 56.12, min: 1, max: 100000, active: true},
+  {id: 5726, providerServiceId: "5726", platform: "Instagram", name: "Instagram Followers | Bot Accounts | 10K/Day | No Refill", rate: 36.1202, price: 54.19, min: 100, max: 10000, active: true},
+  {id: 9642, providerServiceId: "9642", platform: "Instagram", name: "Instagram Followers | HQ Accounts | 50K/Day | No Refill", rate: 41.3795, price: 62.07, min: 100, max: 10000, active: true},
+  {id: 5730, providerServiceId: "5730", platform: "Instagram", name: "Instagram Followers | Real Users | 100K+/Day | No Refill", rate: 42.1733, price: 63.26, min: 100, max: 100000, active: true},
+  {id: 5731, providerServiceId: "5731", platform: "Instagram", name: "Instagram Followers | Old Accounts With Post | 200K+/Day | No Refill", rate: 70.4542, price: 105.69, min: 1, max: 1000000, active: true},
+  {id: 10013, providerServiceId: "10013", platform: "Instagram", name: "Instagram Followers | Old Accounts With 6 Post | 500K+/Day | No Refill", rate: 133.0, price: 199.5, min: 100, max: 100000, active: true},
+  {id: 8055, providerServiceId: "8055", platform: "Instagram", name: "Instagram Followers | 100% Old Accounts With 1+ Posts | 100K/Day | 365D Refill | Service improved", rate: 186.0, price: 279.0, min: 10, max: 2000, active: true},
+  {id: 8700, providerServiceId: "8700", platform: "Instagram", name: "Instagram Followers | Old Accounts with 5 post | 100K/Day | Lifetime Refill | Best Seller", rate: 341.7986, price: 512.7, min: 100, max: 200000, active: true},
+  {id: 8056, providerServiceId: "8056", platform: "Instagram", name: "Instagram Followers | High Quality | 200K/Day | Lifetime Refill | One Click Done", rate: 432.0, price: 648.0, min: 100, max: 1000000, active: true},
+  {id: 8053, providerServiceId: "8053", platform: "Instagram", name: "Instagram Followers | Old Accounts with 10 Posts | 500K/Day | 0 - 3% Drop | Lifetime Refill | Top", rate: 313.1771, price: 469.77, min: 10, max: 100000, active: true},
+  {id: 5830, providerServiceId: "5830", platform: "Instagram", name: "Instagram Followers | Real Account | 100K/Day | Lifetime Refill | Works On Private Account", rate: 407.1407, price: 610.72, min: 10, max: 1000000, active: true},
+  {id: 9639, providerServiceId: "9639", platform: "Instagram", name: "Instagram Likes | Bot Accounts | 50K/Day | No Refill", rate: 4.4853, price: 6.73, min: 100, max: 10000, active: true},
+  {id: 9597, providerServiceId: "9597", platform: "Instagram", name: "Instagram Likes | Low Quality | 100K/Day | No Refilll | Use at Your Own Risk", rate: 33.2209, price: 49.84, min: 10, max: 1000000, active: true},
+  {id: 9598, providerServiceId: "9598", platform: "Instagram", name: "Instagram Likes | No DP Profiles | 100K/Day | No Refill | Budget-Friendly Option", rate: 42.6, price: 63.91, min: 10, max: 1000000, active: true},
+  {id: 5753, providerServiceId: "5753", platform: "Instagram", name: "Instagram Likes | No Profile Pic | 100K/Hour | Lifetime Refill | Fast & Reliable", rate: 22.1473, price: 33.23, min: 10, max: 1000000, active: true},
+  {id: 5823, providerServiceId: "5823", platform: "Instagram", name: "Instagram Likes | 100% Old Accounts With Profile Picture | 20K/Hours | Lifetime Refill", rate: 16.6106, price: 24.92, min: 10, max: 100000, active: true},
+  {id: 5824, providerServiceId: "5824", platform: "Instagram", name: "Instagram Likes | All Accounts with DP | 500K/Day | Lifetime Refill | Recommended", rate: 22.1473, price: 33.23, min: 10, max: 1000000, active: true},
+  {id: 8716, providerServiceId: "8716", platform: "Instagram", name: "Instagram Likes | 15+ Posts & Profile Picture | Lifetime Refill | Recommended", rate: 10.1877, price: 15.29, min: 10, max: 5000000, active: true},
+  {id: 7954, providerServiceId: "7954", platform: "Instagram", name: "Instagram Likes | Reach & Impressions Included | 100K/Day | Lifetime Refill", rate: 36.543, price: 54.82, min: 10, max: 1000000, active: true},
+  {id: 5925, providerServiceId: "5925", platform: "Instagram", name: "Instagram Likes | 100% Indian + Stories & Highlights | 500K/Day | Lifetime Refill", rate: 88.5894, price: 132.89, min: 10, max: 10000, active: true},
+  {id: 5926, providerServiceId: "5926", platform: "Instagram", name: "Instagram Likes | Real Indian Girls | 200K/Day | Lifetime Refill", rate: 88.5894, price: 132.89, min: 10, max: 10000, active: true},
+  {id: 9259, providerServiceId: "9259", platform: "Instagram", name: "Instagram Views | All Links | 50K/Day | Lifetime", rate: 0.0665, price: 0.1, min: 100, max: 200000, active: true},
+  {id: 8871, providerServiceId: "8871", platform: "Instagram", name: "Instagram Views | All Links | 200K/Day | Lifetime", rate: 0.0709, price: 0.11, min: 200, max: 500000, active: true},
+  {id: 5740, providerServiceId: "5740", platform: "Instagram", name: "Instagram Views | All Links | 250K/Day | Lifetime", rate: 0.0775, price: 0.12, min: 100, max: 1000000, active: true},
+  {id: 5880, providerServiceId: "5880", platform: "Instagram", name: "Instagram Views | All Link | 500K/Day | Lifetime | Super Cheap", rate: 0.0826, price: 0.13, min: 100, max: 5000000, active: true},
+  {id: 9335, providerServiceId: "9335", platform: "Instagram", name: "Instagram Video Views + Viewers statics | All links | 500K/Day | Lifetime", rate: 0.2303, price: 0.35, min: 100, max: 100000000, active: true},
+  {id: 5881, providerServiceId: "5881", platform: "Instagram", name: "Instagram Views | All Links | 200K/Hour's | Lifetime | King Service", rate: 0.0892, price: 0.14, min: 100, max: 40000000, active: true},
+  {id: 5882, providerServiceId: "5882", platform: "Instagram", name: "Instagram Views | All Links | 300K/Hours | Lifetime | Recommended", rate: 0.1002, price: 0.16, min: 100, max: 500000000, active: true},
+  {id: 5883, providerServiceId: "5883", platform: "Instagram", name: "Instagram Views | All Links | 500K/Hours | Lifetime | One-Click Delivery", rate: 0.1072, price: 0.17, min: 100, max: 10000000, active: true},
+  {id: 5884, providerServiceId: "5884", platform: "Instagram", name: "Instagram Views | All Links | 1M/Hours | Lifetime | Emergency Service", rate: 0.1191, price: 0.18, min: 100, max: 2147483647, active: true},
+  {id: 7919, providerServiceId: "7919", platform: "Instagram", name: "Instagram Video Views | All Links | 30M/Hours | Lifetime | 100% Engagement + Shares + Reach + Impressions", rate: 0.4805, price: 0.73, min: 100, max: 2147483647, active: true},
+  {id: 5800, providerServiceId: "5800", platform: "YouTube", name: "Youtube Subscribers | Low Quality | 20K/Day | No Refill", rate: 0.4428, price: 0.67, min: 100, max: 10000, active: true},
+  {id: 5801, providerServiceId: "5801", platform: "YouTube", name: "YouTube Subscribers | Low Quality | 50K/Day | No Refill", rate: 0.4724, price: 0.71, min: 100, max: 10000, active: true},
+  {id: 5802, providerServiceId: "5802", platform: "YouTube", name: "Youtube Subscribers | Mix Quality | 100K/Day | No Refill", rate: 0.9406, price: 1.42, min: 10, max: 100000, active: true},
+  {id: 5803, providerServiceId: "5803", platform: "YouTube", name: "Youtube Subscribers | Mix Quality | 150K/Day | No Refill", rate: 1.0038, price: 1.51, min: 10, max: 100000, active: true},
+  {id: 5804, providerServiceId: "5804", platform: "YouTube", name: "Youtube Subscribers | Good Quality | 50K/Hour's | No Refill", rate: 1.0583, price: 1.59, min: 10, max: 100000, active: true},
+  {id: 9368, providerServiceId: "9368", platform: "YouTube", name: "Youtube Subscribers | Real Quality | 50K/Day | 30D Refill", rate: 2002.9158, price: 3004.38, min: 100, max: 2000, active: true},
+  {id: 9369, providerServiceId: "9369", platform: "YouTube", name: "Youtube Subscribers | Real Quality | 300/Day | 60D Refill", rate: 3394.7467, price: 5092.13, min: 50, max: 100000, active: true},
+  {id: 9370, providerServiceId: "9370", platform: "YouTube", name: "Youtube Subscribers | Real Quality | 500/Day | 365D Refill", rate: 3713.7663, price: 5570.65, min: 500, max: 500000, active: true},
+  {id: 9371, providerServiceId: "9371", platform: "YouTube", name: "Youtube Subscribers | Real Quality | 1K/Day | Lifetime Refill", rate: 3884.4319, price: 5826.65, min: 500, max: 500000, active: true},
+  {id: 7707, providerServiceId: "7707", platform: "YouTube", name: "Youtube Views | Low Quality | 500/Day | No Refill", rate: 31.0062, price: 46.51, min: 500, max: 1000000, active: true},
+  {id: 7708, providerServiceId: "7708", platform: "YouTube", name: "Youtube Views | Low Quality | 10K/Day | No Refill", rate: 35.4358, price: 53.16, min: 100, max: 500000, active: true},
+  {id: 9425, providerServiceId: "9425", platform: "YouTube", name: "Youtube Views | Video/Shorts | 100K/Day | 30D Refill", rate: 59.7976, price: 89.7, min: 100, max: 500000, active: true},
+  {id: 9426, providerServiceId: "9426", platform: "YouTube", name: "Youtube Views | Video/Shorts | 100K/Day | 60D Refill", rate: 68.657, price: 102.99, min: 100, max: 1000000, active: true},
+  {id: 9427, providerServiceId: "9427", platform: "YouTube", name: "Youtube Views | Video/Shorts | 100K/Day | 90D Refill", rate: 70.8715, price: 106.31, min: 100, max: 1000000, active: true},
+  {id: 9428, providerServiceId: "9428", platform: "YouTube", name: "Youtube Views | Video/Shorts | 100K/Day | 365D Refill", rate: 48.7817, price: 73.18, min: 500, max: 1000000, active: true},
+  {id: 9429, providerServiceId: "9429", platform: "YouTube", name: "Youtube Views | Video/Shorts | 100K/Day | Lifetime Refill", rate: 54.0369, price: 81.06, min: 500, max: 1000000, active: true},
+  {id: 9212, providerServiceId: "9212", platform: "YouTube", name: "YouTube Views | AdWords Traffic | Non-Drop | 500K-1M/Day | Lifetime Refill | Minimum Order 1M", rate: 24.0, price: 36.0, min: 1000000, max: 1000000000, active: true},
+  {id: 9211, providerServiceId: "9211", platform: "YouTube", name: "YouTube Views | AdWords Traffic | Non-Drop | 500K-1M/Day | Lifetime Refill | Minimum Order 500K", rate: 30.0, price: 45.0, min: 500000, max: 1000000000, active: true},
+  {id: 9210, providerServiceId: "9210", platform: "YouTube", name: "YouTube Views | AdWords Traffic | Non-Drop | 500K-1M/Day | Lifetime Refill | Minimum Order 100K", rate: 55.2912, price: 82.94, min: 100000, max: 500000, active: true},
+  {id: 9527, providerServiceId: "9527", platform: "TikTok", name: "TikTok Followers | 100% Real Accounts | 100K/Day | No Refill", rate: 83.6958, price: 125.55, min: 10, max: 10000000, active: true},
+  {id: 9528, providerServiceId: "9528", platform: "TikTok", name: "TikTok Followers | 100% Real Accounts | 100K/Day | 7D Refill", rate: 89.2754, price: 133.92, min: 10, max: 10000000, active: true},
+  {id: 9529, providerServiceId: "9529", platform: "TikTok", name: "TikTok Followers | 100% Real Accounts | 100K/Day | 15D Refill", rate: 94.8552, price: 142.29, min: 10, max: 10000000, active: true},
+  {id: 9530, providerServiceId: "9530", platform: "TikTok", name: "TikTok Followers | 100% Real Accounts | 100K/Day | 20D Refill", rate: 189.7111, price: 284.57, min: 10, max: 500000, active: true},
+  {id: 9531, providerServiceId: "9531", platform: "TikTok", name: "TikTok Followers | 100% Real Accounts | 100K/Day | 30D Refill", rate: 100.4349, price: 150.66, min: 10, max: 10000000, active: true},
+  {id: 7857, providerServiceId: "7857", platform: "Telegram", name: "Telegram Members | GROUP + CHANNEL | Low Quality | 50K/Day | No Refill", rate: 1.3384, price: 2.01, min: 1, max: 1000000, active: true},
+  {id: 7856, providerServiceId: "7856", platform: "Telegram", name: "Telegram Channel - Group Members | Low Quality | 50K/Day | 3D Refill", rate: 11.7577, price: 17.64, min: 100, max: 27337, active: true},
+  {id: 7860, providerServiceId: "7860", platform: "Telegram", name: "Telegram Channel - Group Members | Low Quality | 50K/Day | 7D Refill", rate: 19.6316, price: 29.45, min: 100, max: 27337, active: true},
+  {id: 7861, providerServiceId: "7861", platform: "Telegram", name: "Telegram Channel - Group Members | Low Quality | 50K/Day | 30D Refill", rate: 38.0713, price: 57.11, min: 100, max: 27337, active: true},
+  {id: 7858, providerServiceId: "7858", platform: "Telegram", name: "Telegram Channel - Group Members | High Quality | 200K/Day | 365D Refill", rate: 31.0061, price: 46.51, min: 1, max: 1000000, active: true},
+  {id: 7859, providerServiceId: "7859", platform: "Telegram", name: "Telegram Channel - Group Members | High Quality | 50K/Day | Lifetime Refill", rate: 34.8817, price: 52.33, min: 1, max: 1000000, active: true},
+  {id: 9342, providerServiceId: "9342", platform: "Facebook", name: "Facebook Page Likes+Followers | HighQuality | 100K /Day | No Refill", rate: 29.0612, price: 43.6, min: 10, max: 1000000, active: true},
+  {id: 9343, providerServiceId: "9343", platform: "Facebook", name: "Facebook Page Likes+Followers | HighQuality | 100K /Day | 30D Refill", rate: 30.2235, price: 45.34, min: 10, max: 1000000, active: true},
+  {id: 9344, providerServiceId: "9344", platform: "Facebook", name: "Facebook Page Likes+Followers | HighQuality | 100K /Day | 60D Refill", rate: 31.3862, price: 47.08, min: 10, max: 1000000, active: true},
+  {id: 9345, providerServiceId: "9345", platform: "Facebook", name: "Facebook Page Likes+Followers | HighQuality | 100K /Day | 90D Refill", rate: 32.548, price: 48.83, min: 10, max: 1000000, active: true},
+  {id: 9346, providerServiceId: "9346", platform: "Facebook", name: "Facebook Page Likes+Followers | HighQuality | 100K /Day | 365D Refill", rate: 33.7108, price: 50.57, min: 10, max: 1000000, active: true},
+  {id: 9347, providerServiceId: "9347", platform: "Facebook", name: "Facebook Page Likes+Followers | HighQuality | 100K /Day | Lifetime Refill", rate: 34.8731, price: 52.31, min: 10, max: 1000000, active: true},
+  {id: 8836, providerServiceId: "8836", platform: "Facebook", name: "FB Page Likes | High Quality | 100K/Day | Lifetime Refill", rate: 210.5153, price: 315.78, min: 100, max: 500000, active: true},
+];
+// First visit: seed the 72 real StarOfSMM services (verified from the provider's
+// Services page, 1 Dec 2026) so the order form works without a sync. Admin can
+// still edit/delete them, and Sync replaces the list. Selling price = provider rate x 1.5.
 function getServices(){
-  try { return JSON.parse(localStorage.getItem(LS_SERVICES)) || []; } catch(e){ return []; }
+  try {
+    var stored = localStorage.getItem(LS_SERVICES);
+    if(stored !== null){ var list = JSON.parse(stored); if(Array.isArray(list)) return list; }
+  } catch(e){}
+  try { localStorage.setItem(LS_SERVICES, JSON.stringify(DEFAULT_SERVICES)); } catch(e){}
+  return DEFAULT_SERVICES.slice();
 }
 function saveServices(list){ localStorage.setItem(LS_SERVICES, JSON.stringify(list)); }
 function getOrders(){
