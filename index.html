@@ -1,209 +1,1319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BoostPanel — SMM Panel | Instagram, YouTube, TikTok &amp; More</title>
-  <meta name="description" content="BoostPanel — affordable social media growth services. Instagram followers, YouTube views, TikTok likes, Telegram members and more. Fast delivery, 24/7 support.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050817">
+<title>JOHAN SMM PANEL</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+--bg:#050817;--panel:#0c1227;--panel2:#111a35;
+--border:#202e54;--purple:#a020ff;--blue:#087dff;
+--cyan:#00d9ff;--green:#00d99a;--text:#f5f6ff;
+--muted:#929dbb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:var(--bg);color:var(--text);
+font-family:Inter,sans-serif;overflow-x:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+body:before{
+content:"";position:fixed;inset:0;z-index:-2;
+background:
+radial-gradient(ellipse at 20% 20%,#5913a41c,transparent 40%),
+radial-gradient(ellipse at 80% 60%,#0759b71c,transparent 40%);
+animation:bgmove 12s ease-in-out infinite alternate;
+}
+@keyframes bgmove{to{background-position:100% 100%}}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.particle{
+position:absolute;width:3px;height:3px;border-radius:50%;
+background:#b75aff;box-shadow:0 0 12px #a020ff;
+animation:float 13s linear infinite;
+}
+@keyframes float{
+from{transform:translateY(105vh);opacity:0}
+15%{opacity:.8}
+85%{opacity:.7}
+to{transform:translateY(-10vh);opacity:0}
+}
+
+/* SIDEBAR */
+.sidebar{
+position:fixed;left:0;top:0;bottom:0;width:250px;
+background:#080d20;border-right:1px solid var(--border);
+padding:20px 14px;z-index:20;display:flex;flex-direction:column;
+}
+.brand{
+height:92px;display:flex;align-items:center;gap:12px;
+padding:10px;margin-bottom:20px;
+}
+.brand-logo{
+width:65px;height:65px;border-radius:18px;
+display:grid;place-items:center;font-size:37px;
+color:#b34dff;background:#260b51;
+box-shadow:0 0 28px #9a20ff55;
+}
+.brand h2{font-size:21px;font-weight:900}
+.brand h2 span{display:block;color:#bc39ff;font-size:16px}
+.nav-label{
+font-size:10px;color:#65728f;letter-spacing:2px;
+margin:15px 12px 10px;font-weight:800;
+}
+.nav a{
+display:flex;align-items:center;gap:15px;
+padding:13px 15px;border-radius:12px;
+color:#b5bfd8;text-decoration:none;font-size:13px;
+margin:3px 0;transition:.25s;cursor:pointer;
+}
+.nav a i{width:20px;font-size:16px}
+.nav a:hover,.nav a.active{
+background:linear-gradient(90deg,#8719f5,#400a9c);
+color:white;box-shadow:0 0 20px #8719f555;
+}
+.premium{
+margin-top:auto;padding:18px 12px;text-align:center;
+border:1px solid #48207e;border-radius:15px;
+background:linear-gradient(145deg,#24104c,#0d1734);
+}
+.premium i{font-size:28px;color:#bb50ff;margin-bottom:10px}
+.premium h4{font-size:13px}
+.premium p{font-size:10px;color:var(--muted);margin:7px}
+.premium button{
+border:0;background:linear-gradient(90deg,#ae19ff,#4935ff);
+color:white;padding:10px 20px;border-radius:9px;
+font-size:11px;font-weight:800;margin-top:7px;
+}
+
+/* MAIN */
+.main{margin-left:250px;padding:18px 22px 35px;min-height:100vh}
+.topbar{
+height:49px;display:flex;align-items:center;
+gap:18px;margin-bottom:17px;
+}
+.search{
+flex:1;display:flex;align-items:center;gap:12px;
+background:#10152e;border:1px solid #30205c;
+border-radius:14px;padding:0 16px;height:46px;
+}
+.search i{color:#a6b4dc}
+.search input{
+background:transparent;border:0;outline:0;color:white;
+width:100%;font-size:12px;
+}
+.top-right{display:flex;align-items:center;gap:13px}
+.top-btn{
+width:42px;height:42px;border-radius:50%;
+background:#151333;border:1px solid #30215b;color:white;
+position:relative;
+}
+.notification{
+position:absolute;right:-3px;top:-4px;
+background:#ff3158;border-radius:50%;
+width:19px;height:19px;font-size:10px;
+display:grid;place-items:center;
+}
+.user{display:flex;align-items:center;gap:10px;font-size:12px}
+.user-icon{
+width:44px;height:44px;border-radius:50%;
+display:grid;place-items:center;font-size:21px;
+border:2px solid #bb40ff;color:#d18aff;
+box-shadow:0 0 17px #a020ff66;
+}
+.online{font-size:10px;color:#00e3a3;margin-top:4px}
+
+/* HERO */
+.hero{
+position:relative;overflow:hidden;min-height:205px;
+border-radius:19px;border:1px solid #6323a3;
+padding:30px 4%;
+background:
+radial-gradient(circle at 83% 50%,#0878e866,transparent 34%),
+radial-gradient(circle at 12% 100%,#8e0bff88,transparent 34%),
+linear-gradient(110deg,#16052e,#080d2b 65%,#081d46);
+display:flex;align-items:center;
+}
+.hero:after{
+content:"";position:absolute;width:240px;height:240px;
+border:1px solid #a34aff66;border-radius:50%;
+right:12%;top:-150px;
+box-shadow:0 0 0 25px #9a37ff0b,0 0 0 55px #9a37ff0b;
+animation:ring 7s linear infinite;
+}
+@keyframes ring{to{transform:rotate(360deg)}}
+.hero-copy{position:relative;z-index:2}
+.hero-crown{
+font-size:43px;color:#c25aff;
+filter:drop-shadow(0 0 15px #b128ff);
+animation:crown 3s ease-in-out infinite;
+}
+@keyframes crown{50%{transform:translateY(-9px) rotate(5deg)}}
+.hero h1{font-size:clamp(25px,3vw,42px);font-weight:900;margin:7px 0}
+.hero h1 span{
+background:linear-gradient(90deg,#ce35ff,#4baaff);
+color:transparent;background-clip:text;
+}
+.hero p{font-size:13px;color:#ddd3f7}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{
+background:#ffffff13;border:1px solid #ffffff25;
+border-radius:30px;padding:7px 12px;font-size:10px;
+}
+.hero-art{
+position:absolute;right:7%;top:20px;bottom:0;
+width:32%;display:flex;align-items:center;justify-content:center;
+gap:13px;
+}
+.phone{
+width:100px;height:150px;border:5px solid #10152d;
+border-radius:24px;background:linear-gradient(150deg,#27204d,#090e23);
+box-shadow:0 0 30px #008dff88;transform:rotate(-9deg);
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:15px;font-size:30px;
+}
+.phone .fa-instagram{color:#ff4cba}
+.phone .fa-youtube{color:#ff3434}
+.phone .fa-telegram{color:#28baff}
+.growth{
+font-size:65px;color:#168dff;
+filter:drop-shadow(0 0 15px #087dff);
+animation:growth 3s ease-in-out infinite;
+}
+@keyframes growth{50%{transform:translateY(-10px)}}
+
+/* STATISTICS */
+.stats{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:13px;margin:17px 0;
+}
+.stat{
+position:relative;overflow:hidden;
+border:1px solid var(--border);border-radius:16px;
+padding:15px;background:linear-gradient(140deg,#111a35,#0a1023);
+transition:.3s;
+}
+.stat:hover{transform:translateY(-4px);border-color:#7840bd}
+.stat:after{
+content:"";position:absolute;width:100px;height:100px;
+right:-40px;top:-40px;border-radius:50%;
+background:#8b27ff14;
+}
+.stat-top{display:flex;align-items:center;gap:12px}
+.stat-icon{
+width:48px;height:48px;border-radius:14px;
+display:grid;place-items:center;font-size:20px;
+}
+.purple{background:#9c28ff2a;color:#cb72ff}
+.blue{background:#087dff30;color:#50b5ff}
+.green{background:#00d99a28;color:#00e7a3}
+.orange{background:#ff9e242b;color:#ffb443}
+.stat p{font-size:11px;color:#b6c1d9}
+.stat h2{font-size:23px;margin-top:5px}
+.stat small{font-size:10px;color:#b35cff}
+.mini-line{
+position:absolute;right:10px;bottom:12px;
+font-size:25px;opacity:.8;
+}
+
+/* CONTENT GRID */
+.content-grid{
+display:grid;grid-template-columns:1.5fr 1fr .78fr;
+gap:14px;align-items:start;
+}
+.panel{
+background:linear-gradient(145deg,#101831,#0b1023);
+border:1px solid var(--border);
+border-radius:16px;padding:16px;min-width:0;
+}
+.panel-title{
+display:flex;align-items:center;justify-content:space-between;
+margin-bottom:15px;gap:8px;
+}
+.panel-title h3{font-size:14px}
+.panel-title button{
+background:#28105a;border:0;color:#d4a0ff;
+padding:7px 11px;border-radius:20px;font-size:10px;
+}
+
+/* ORDER FORM */
+.order-panel{
+background:radial-gradient(circle at 90% 75%,#092b6a,#111831 45%,#10142b);
+position:relative;overflow:hidden;
+}
+.order-panel:after{
+content:"🚀";position:absolute;right:12px;top:38%;
+font-size:75px;opacity:.25;transform:rotate(-25deg);
+animation:rocket 3s ease-in-out infinite;
+pointer-events:none;
+}
+@keyframes rocket{50%{transform:translateY(-12px) rotate(-20deg)}}
+.order-panel>*{position:relative;z-index:1}
+.order-panel .panel-title h3{font-size:16px}
+.field{margin:12px 0}
+.field label{
+display:block;font-size:10px;color:#c7d1e8;
+margin-bottom:7px;font-weight:600;
+}
+.field input,.field select{
+width:100%;height:39px;padding:0 11px;
+background:#0a1128;border:1px solid #293c69;
+border-radius:9px;color:white;outline:none;font-size:11px;
+}
+.field input:focus,.field select:focus{
+border-color:#a03bff;box-shadow:0 0 12px #a03bff33;
+}
+.field select option{background:#101831}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.estimate{font-size:10px;color:#b9a2ff;margin:10px 0}
+.order-button{
+width:100%;height:43px;border:0;border-radius:25px;
+background:linear-gradient(90deg,#a020ff,#087dff,#00c7ff);
+background-size:200% 100%;
+color:white;font-weight:800;font-size:12px;
+box-shadow:0 0 20px #7036ff66;
+animation:gradient 4s linear infinite;
+transition:.25s;
+}
+@keyframes gradient{to{background-position:200%}}
+.order-button:active{transform:scale(.96)}
+
+/* ORDERS */
+.order-row{
+display:grid;grid-template-columns:1fr 1.5fr .8fr .9fr;
+align-items:center;gap:7px;
+padding:12px 0;border-bottom:1px solid #ffffff10;
+font-size:9px;
+}
+.order-row:last-child{border:0}
+.order-row.head{color:#8e9bb8;font-size:9px}
+.pill{
+border-radius:20px;padding:5px 7px;
+background:#00d99a22;color:#00e3a3;
+text-align:center;font-size:8px;
+}
+.empty{text-align:center;color:var(--muted);font-size:11px;padding:22px 0}
+
+/* TOP SERVICES */
+.top-service{
+display:flex;align-items:center;gap:10px;
+padding:11px 0;border-bottom:1px solid #ffffff10;
+}
+.top-service:last-child{border:0}
+.social-icon{
+width:30px;height:30px;border-radius:9px;
+display:grid;place-items:center;font-size:17px;
+}
+.top-service strong{font-size:10px;flex:1}
+.percent{font-size:10px;color:#ffc64c}
+
+/* LOWER GRID */
+.lower-grid{
+display:grid;grid-template-columns:1.5fr 1fr .78fr;
+gap:14px;margin-top:14px;
+}
+.feature{
+display:flex;justify-content:space-around;gap:10px;
+}
+.feature-item{text-align:center;flex:1}
+.feature-item i{font-size:23px;margin-bottom:9px}
+.feature-item p{font-size:9px;color:#bac4dc;line-height:1.5}
+.quick{
+display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
+}
+.quick button{
+border:1px solid #302761;background:#15113a;
+color:white;border-radius:10px;padding:13px 4px;
+font-size:10px;
+}
+.quick button i{display:block;font-size:20px;margin-bottom:9px;color:#c45aff}
+.offer{
+background:linear-gradient(130deg,#29104c,#101a42);
+border:1px solid #6236a0;
+border-radius:16px;padding:15px;
+display:flex;align-items:center;gap:12px;
+}
+.gift{font-size:39px;animation:gift 2s ease-in-out infinite}
+@keyframes gift{50%{transform:rotate(8deg) scale(1.1)}}
+.offer h3{font-size:12px;color:#ffcf48}
+.offer p{font-size:10px;line-height:1.5;margin:5px 0}
+.offer button{
+background:#ffb300;border:0;border-radius:20px;
+padding:8px 12px;font-size:9px;font-weight:800;
+}
+
+/* PAGES */
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mobile-nav{display:none}
+.toast{
+position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+background:#21133f;border:1px solid #9c38ff;
+padding:13px 18px;border-radius:12px;font-size:11px;
+opacity:0;transition:.3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* RESPONSIVE */
+@media(max-width:1150px){
+.sidebar{width:210px}
+.main{margin-left:210px;padding:15px}
+.brand h2{font-size:17px}
+.content-grid,.lower-grid{grid-template-columns:1.3fr 1fr}
+.right-column{grid-column:2}
+.lower-grid .offer{grid-column:2}
+}
+@media(max-width:760px){
+.sidebar{display:none}
+.main{margin:0;padding:12px 12px 100px}
+.topbar{height:43px;margin-bottom:13px}
+.search{height:41px;padding:0 11px}
+.search input{font-size:10px}
+.top-right{gap:7px}
+.top-btn{width:36px;height:36px}
+.user{display:none}
+.hero{min-height:185px;padding:23px 17px}
+.hero h1{font-size:25px;max-width:280px}
+.hero p{font-size:10px;max-width:230px}
+.hero-crown{font-size:32px}
+.hero-art{right:1%;width:32%;opacity:.8}
+.phone{width:70px;height:110px;font-size:21px;border-width:4px}
+.growth{font-size:40px}
+.tags{gap:5px}
+.tag{font-size:8px;padding:6px 8px}
+.stats{gap:9px;margin:13px 0}
+.stat{padding:12px 10px}
+.stat-icon{width:36px;height:36px;font-size:15px}
+.stat p{font-size:9px}
+.stat h2{font-size:19px}
+.stat small{font-size:8px}
+.mini-line{font-size:18px}
+.content-grid,.lower-grid{grid-template-columns:1fr}
+.right-column,.lower-grid .offer{grid-column:auto}
+.panel{padding:14px}
+.order-panel:after{font-size:65px;right:10px}
+.order-row{font-size:9px}
+.feature-item i{font-size:20px}
+.feature-item p{font-size:8px}
+.offer{min-height:100px}
+.mobile-nav{
+position:fixed;bottom:0;left:0;right:0;z-index:100;
+display:flex;justify-content:space-around;
+padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+background:#0b1022ed;border-top:1px solid #26305b;
+backdrop-filter:blur(20px);
+}
+.mobile-nav a{
+display:flex;flex-direction:column;align-items:center;
+gap:5px;color:#8290ad;text-decoration:none;
+font-size:9px;min-width:50px;cursor:pointer;
+}
+.mobile-nav i{font-size:18px}
+.mobile-nav a.active{color:#c16aff}
+.mobile-nav a.active i{filter:drop-shadow(0 0 8px #a020ff)}
+}
+@media(max-width:380px){
+.hero h1{font-size:21px}
+.hero-art{opacity:.5}
+.form-row{grid-template-columns:1fr}
+.quick{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important}
+}
+
+/* ADMIN PANEL (wired-in, same design language) */
+.admin-table{width:100%;border-collapse:collapse;font-size:10px;min-width:640px}
+.admin-table th,.admin-table td{padding:9px 8px;border-bottom:1px solid #ffffff10;text-align:left;vertical-align:middle}
+.admin-table th{color:#8e9bb8;font-size:9px;letter-spacing:1px}
+.admin-table td{word-break:break-word}
+.admin-btn{background:#28105a;border:0;color:#d4a0ff;padding:7px 11px;border-radius:20px;font-size:10px}
+.admin-btn.small{padding:6px 9px;font-size:9px}
+.admin-btn.danger{background:#4a1020;color:#ff8ba0}
+.admin-select{background:#0a1128;border:1px solid #293c69;border-radius:8px;color:white;height:30px;font-size:10px;padding:0 6px}
+.admin-tabbtn.active{background:linear-gradient(90deg,#8719f5,#400a9c)!important;color:white!important;box-shadow:0 0 20px #8719f555}
+.pill.pending{background:#ff9e2422;color:#ffb443}
+.pill.processing{background:#087dff22;color:#50b5ff}
+.pill.completed{background:#00d99a22;color:#00e3a3}
+.pill.cancelled{background:#ff315822;color:#ff7b93}
+.order-button:disabled{opacity:.45;cursor:not-allowed;animation:none}
+</style>
 </head>
+
 <body>
+<div id="particles"></div>
 
-  <div class="announce" id="announce-bar"></div>
+<aside class="sidebar">
+ <div class="brand">
+  <div class="brand-logo"><i class="fa-solid fa-crown"></i></div>
+  <h2>JOHAN <span>SMM PANEL</span></h2>
+ </div>
+ <div class="nav-label">MAIN MENU</div>
+ <nav class="nav">
+  <a class="active" onclick="go('dashboard',this)"><i class="fa-solid fa-house"></i>Dashboard</a>
+  <a onclick="go('neworder',this)"><i class="fa-solid fa-cart-plus"></i>New Order</a>
+  <a onclick="go('services',this)"><i class="fa-solid fa-key"></i>Services</a>
+  <a onclick="go('funds',this)"><i class="fa-solid fa-wallet"></i>Add Funds</a>
+  <a onclick="go('orders',this)"><i class="fa-solid fa-server"></i>My Orders</a>
+  <a onclick="go('api',this)"><i class="fa-solid fa-sliders"></i>API</a>
+  <a onclick="go('support',this)"><i class="fa-solid fa-headset"></i>Support</a>
+  <a onclick="go('tickets',this)"><i class="fa-solid fa-envelope"></i>Tickets</a>
+  <a onclick="go('profile',this)"><i class="fa-solid fa-user"></i>My Profile</a>
+  <a onclick="go('settings',this)"><i class="fa-solid fa-gear"></i>Settings</a>
+  <a onclick="go('admin',this)"><i class="fa-solid fa-crown"></i>Admin Panel</a>
+ </nav>
+ <div class="premium">
+  <i class="fa-solid fa-crown"></i>
+  <h4>Upgrade to Premium Plan</h4>
+  <p>Get more benefits!</p>
+  <button onclick="notify('Premium feature demo')">Upgrade Now →</button>
+ </div>
+</aside>
 
-  <!-- Nav -->
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#" class="brand"><span class="brand-mark">B</span><span data-brand>BoostPanel</span></a>
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#order">Order</a>
-        <a href="#how">How it works</a>
-        <a href="#track">Track Order</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <div class="nav-cta">
-        <a class="btn btn-ghost btn-small" href="admin.html">Admin Login</a>
-        <a class="btn btn-small" href="#order">Order Now</a>
-      </div>
-    </div>
-  </header>
+<main class="main">
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container">
-      <span class="hero-badge">Fast Delivery &bull; 24/7 Support &bull; Safe &amp; Secure</span>
-      <h1>Grow Every Platform.<br><span class="grad-text">One Panel, Every Service.</span></h1>
-      <p class="lead" id="hero-tagline">Grow every platform. One panel, every service.</p>
-      <div class="hero-actions">
-        <a class="btn" href="#services">Browse Services</a>
-        <a class="btn btn-ghost" href="#track">Track My Order</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-card"><div class="num" id="stat-orders">12,840+</div><div class="lbl">Orders Completed</div></div>
-        <div class="stat-card"><div class="num" id="stat-services">16+</div><div class="lbl">Services</div></div>
-        <div class="stat-card"><div class="num">24/7</div><div class="lbl">Support</div></div>
-        <div class="stat-card"><div class="num">100%</div><div class="lbl">Secure Payments</div></div>
-      </div>
-    </div>
-  </section>
+<header class="topbar">
+ <div class="search">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input id="search" placeholder="Search for services..." oninput="searchServices()">
+ </div>
+ <div class="top-right">
+  <button class="top-btn" onclick="notify('No new notifications')">
+   <i class="fa-regular fa-bell"></i><span class="notification">3</span>
+  </button>
+  <div class="user">
+   <div class="user-icon"><i class="fa-solid fa-crown"></i></div>
+   <div>Demo User<div class="online">● Online</div></div>
+   <i class="fa-solid fa-chevron-down"></i>
+  </div>
+  <button class="top-btn" onclick="document.body.classList.toggle('light-preview')">
+   <i class="fa-solid fa-moon"></i>
+  </button>
+ </div>
+</header>
 
-  <!-- Services -->
-  <section id="services">
-    <div class="container">
-      <div class="section-head">
-        <h2>Our <span class="grad-text">Services</span></h2>
-        <p>Pick a platform, choose a service, and watch your numbers grow.</p>
-      </div>
-      <div class="tabs" id="filter-tabs"></div>
-      <div class="grid" id="services-grid"></div>
-    </div>
-  </section>
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
 
-  <!-- Order form -->
-  <section id="order">
-    <div class="container">
-      <div class="panel" style="max-width: 760px; margin: 0 auto;">
-        <h2>Place Your <span class="grad-text">Order</span></h2>
-        <p class="sub">Fill in the details below. Your order ID is generated instantly.</p>
+<div class="hero">
+ <div class="hero-copy">
+  <div class="hero-crown"><i class="fa-solid fa-crown"></i></div>
+  <h1>Welcome to<br><span>JOHAN SMM PANEL</span></h1>
+  <p>Grow Your Social Media Presence with Us 🚀</p>
+  <div class="tags">
+   <span class="tag">⚡ Fast Delivery</span>
+   <span class="tag">🛡 High Quality</span>
+   <span class="tag">🎧 24/7 Support</span>
+  </div>
+ </div>
+ <div class="hero-art">
+  <div class="phone">
+   <i class="fa-brands fa-instagram"></i>
+   <i class="fa-brands fa-youtube"></i>
+   <i class="fa-brands fa-telegram"></i>
+  </div>
+  <i class="fa-solid fa-arrow-trend-up growth"></i>
+ </div>
+</div>
 
-        <form id="order-form">
-          <label for="order-service">Service</label>
-          <select id="order-service" required></select>
+<div class="stats">
+ <div class="stat">
+  <div class="stat-top">
+   <div class="stat-icon purple"><i class="fa-solid fa-wallet"></i></div>
+   <div><p>Available Balance</p><h2 id="balanceVal">₹0.00</h2><small id="balanceNote">Demo account</small></div>
+  </div>
+  <i class="fa-solid fa-chart-line mini-line" style="color:#a020ff"></i>
+ </div>
+ <div class="stat">
+  <div class="stat-top">
+   <div class="stat-icon blue"><i class="fa-solid fa-cart-shopping"></i></div>
+   <div><p>Total Orders</p><h2 id="total">0</h2><small>View all →</small></div>
+  </div>
+  <i class="fa-solid fa-chart-line mini-line" style="color:#008dff"></i>
+ </div>
+ <div class="stat">
+  <div class="stat-top">
+   <div class="stat-icon green"><i class="fa-solid fa-check"></i></div>
+   <div><p>Completed Orders</p><h2 id="completed">0</h2><small>Demo data</small></div>
+  </div>
+  <i class="fa-solid fa-chart-line mini-line" style="color:#00dc9d"></i>
+ </div>
+ <div class="stat">
+  <div class="stat-top">
+   <div class="stat-icon orange"><i class="fa-solid fa-users"></i></div>
+   <div><p>Total Services</p><h2 id="totalServices">250+</h2><small>Browse →</small></div>
+  </div>
+  <i class="fa-solid fa-chart-line mini-line" style="color:#ff9c00"></i>
+ </div>
+</div>
 
-          <label for="order-link">Profile / Post Link</label>
-          <input type="url" id="order-link" placeholder="https://instagram.com/yourprofile" required>
+<div class="content-grid">
 
-          <div class="form-grid">
-            <div>
-              <label for="order-qty">Quantity</label>
-              <input type="number" id="order-qty" min="1" step="1" placeholder="e.g. 1000" required>
-            </div>
-            <div>
-              <label for="order-name">Your Name (optional)</label>
-              <input type="text" id="order-name" placeholder="Your name">
-            </div>
-          </div>
+ <div class="panel order-panel" id="orderform">
+  <div class="panel-title">
+   <h3>⚡ Create New Order</h3>
+  </div>
+  <p style="font-size:10px;color:#aebbd7">Select service and explore your order</p>
 
-          <p class="form-note" id="order-hint"></p>
-          <p class="form-note" id="order-error" style="color: #f87171;"></p>
+  <div class="form-row">
+   <div class="field">
+    <label>Category</label>
+    <select id="category" onchange="updateServices()">
+     <option>Instagram</option><option>YouTube</option>
+     <option>Telegram</option><option>Facebook</option>
+     <option>TikTok</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>Service</label>
+    <select id="service" onchange="updatePrice()">
+     <option>Social Media Audit</option>
+     <option>Content Strategy</option>
+    </select>
+   </div>
+  </div>
 
-          <div class="price-box">
-            <div>
-              <div class="lbl">Total Price</div>
-              <div class="rate" id="order-rate"></div>
-            </div>
-            <div class="total" id="order-total">₹0</div>
-          </div>
+  <div class="field">
+   <label>Link / Username</label>
+   <input id="link" placeholder="https://example.com/username">
+  </div>
+  <div class="field">
+   <label>Quantity</label>
+   <input id="quantity" type="number" min="1" placeholder="Enter quantity" oninput="updatePrice()">
+  </div>
+  <div class="estimate" id="priceEstimate">Select a service and enter quantity to see the total price</div>
+  <button class="order-button" id="placeOrderBtn" onclick="placeOrder()">
+   <i class="fa-solid fa-cart-shopping"></i> Place Order →
+  </button>
+ </div>
 
-          <div style="margin-top: 22px;">
-            <button type="submit" class="btn btn-block">Place Order</button>
-          </div>
-          <p class="form-note">No password is ever required. Make sure your profile or post is public before ordering.</p>
-        </form>
+ <div class="panel">
+  <div class="panel-title">
+   <h3><i class="fa-solid fa-rectangle-list" style="color:#c04cff"></i> Recent Orders</h3>
+   <button onclick="go('orders')">View All →</button>
+  </div>
+  <div class="order-row head">
+   <span>ID</span><span>Service</span><span>Quantity</span><span>Status</span>
+  </div>
+  <div id="recent">
+   <div class="empty">No demo orders yet</div>
+  </div>
+ </div>
 
-        <div id="order-success" class="success-box hidden">
-          <div class="success-check">&#10003;</div>
-          <h2>Order Placed!</h2>
-          <p class="sub">Save your order ID — you will need it to track your order.</p>
-          <div class="order-id" id="success-order-id">BP-1001</div>
-          <p id="success-details" style="color: var(--muted);"></p>
-          <p class="form-note" id="success-note">Order saved — the admin will process it shortly.</p>
-          <div style="margin-top: 22px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-            <button class="btn" id="order-again">Place Another Order</button>
-            <a class="btn btn-ghost" href="#track">Track This Order</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+ <div class="panel right-column">
+  <div class="panel-title"><h3>👑 Top Services</h3><button onclick="go('services')">View All →</button></div>
+  <div class="top-service"><div class="social-icon" style="background:#e9368d22;color:#ff55a8"><i class="fa-brands fa-instagram"></i></div><strong>Instagram</strong><span class="percent">★ 98%</span></div>
+  <div class="top-service"><div class="social-icon" style="background:#ff292922;color:#ff4646"><i class="fa-brands fa-youtube"></i></div><strong>YouTube</strong><span class="percent">★ 97%</span></div>
+  <div class="top-service"><div class="social-icon" style="background:#168cff22;color:#45b9ff"><i class="fa-brands fa-telegram"></i></div><strong>Telegram</strong><span class="percent">★ 95%</span></div>
+  <div class="top-service"><div class="social-icon" style="background:#168cff22;color:#438cff"><i class="fa-brands fa-facebook"></i></div><strong>Facebook</strong><span class="percent">★ 93%</span></div>
+  <div class="top-service"><div class="social-icon" style="background:#ffffff15;color:white"><i class="fa-brands fa-tiktok"></i></div><strong>TikTok</strong><span class="percent">★ 92%</span></div>
+ </div>
 
-  <!-- Track order -->
-  <section id="track">
-    <div class="container">
-      <div class="panel" style="max-width: 760px; margin: 0 auto;">
-        <h2>Track Your <span class="grad-text">Order</span></h2>
-        <p class="sub">Enter the order ID you received after placing your order.</p>
-        <form id="track-form">
-          <label for="track-id">Order ID</label>
-          <input type="text" id="track-id" placeholder="e.g. BP-1001" required>
-          <div style="margin-top: 18px;">
-            <button type="submit" class="btn btn-block">Check Status</button>
-          </div>
-        </form>
-        <div class="track-result" id="track-result"></div>
-      </div>
-    </div>
-  </section>
+</div>
 
-  <!-- How it works -->
-  <section id="how">
-    <div class="container">
-      <div class="section-head">
-        <h2>How It <span class="grad-text">Works</span></h2>
-        <p>From order to growth in three simple steps.</p>
-      </div>
-      <div class="steps">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>Pick a Service</h3>
-          <p>Choose the platform and service you need, then enter your profile or post link and the quantity.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Place Your Order</h3>
-          <p>Confirm the total price and submit. Your order ID is generated instantly — keep it safe.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Watch It Grow</h3>
-          <p>Delivery starts within minutes to a few hours. Track progress anytime with your order ID.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="lower-grid">
+ <div class="panel">
+  <div class="panel-title"><h3>⭐ Our Features</h3></div>
+  <div class="feature">
+   <div class="feature-item"><i class="fa-solid fa-bolt" style="color:#ffbd32"></i><p>Smart<br>Tools</p></div>
+   <div class="feature-item"><i class="fa-solid fa-shield-halved" style="color:#00dba5"></i><p>Secure<br>Platform</p></div>
+   <div class="feature-item"><i class="fa-solid fa-headset" style="color:#c65aff"></i><p>Support<br>Center</p></div>
+   <div class="feature-item"><i class="fa-solid fa-gem" style="color:#ffc64a"></i><p>Premium<br>Design</p></div>
+  </div>
+ </div>
 
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="container" style="max-width: 820px;">
-      <div class="section-head">
-        <h2>Frequently Asked <span class="grad-text">Questions</span></h2>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q">Is my account safe? <span class="arrow">+</span></button>
-        <div class="faq-a"><p>Yes. We never ask for your password — only a public profile or post link. Services are delivered gradually to look natural.</p></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q">How fast will my order start? <span class="arrow">+</span></button>
-        <div class="faq-a"><p>Most orders start within a few minutes. Larger orders are delivered gradually over several hours to keep growth looking organic.</p></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q">Do I need to share my password? <span class="arrow">+</span></button>
-        <div class="faq-a"><p>Never. If anyone asks for your password to deliver followers, views or likes, do not share it. We only need your public link.</p></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q">How do I track my order? <span class="arrow">+</span></button>
-        <div class="faq-a"><p>Use the Track Order section above. Paste your order ID (for example BP-1001) and you will see the live status: Pending, Processing, Completed or Cancelled.</p></div>
-      </div>
-      <div class="faq-item">
-        <button type="button" class="faq-q">What if my order has a problem? <span class="arrow">+</span></button>
-        <div class="faq-a"><p>Contact support with your order ID and a screenshot of the issue. Refills and support are available for orders that drop below the delivered quantity within the guarantee period.</p></div>
-      </div>
-    </div>
-  </section>
+ <div class="panel">
+  <div class="panel-title"><h3>🔗 Quick Links</h3></div>
+  <div class="quick">
+   <button onclick="go('funds')"><i class="fa-solid fa-wallet"></i>Funds</button>
+   <button onclick="go('support')"><i class="fa-solid fa-headset"></i>Support</button>
+   <button onclick="go('api')"><i class="fa-solid fa-code"></i>API</button>
+   <button onclick="notify('Telegram integration not connected')"><i class="fa-brands fa-telegram"></i>Telegram</button>
+  </div>
+ </div>
 
-  <footer>
-    <div class="container">
-      <div class="brand"><span class="brand-mark">B</span><span data-brand>BoostPanel</span></div>
-      <p>Affordable social media growth — Instagram, YouTube, TikTok, Facebook, Telegram &amp; Spotify.</p>
-      <p style="margin-top: 10px;">Powered by <span data-brand>BoostPanel</span> &bull; <a href="admin.html">Admin</a></p>
-    </div>
-  </footer>
+ <div class="offer">
+  <div class="gift">🎁</div>
+  <div><h3>Special Offer!</h3><p>Explore our premium plans</p><button onclick="notify('Offer demo only')">Explore Now →</button></div>
+ </div>
+</div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+</section>
+
+<!-- OTHER PAGES -->
+<section class="page" id="neworder">
+ <div class="panel">
+  <h2>🚀 Create New Order</h2>
+  <p style="color:var(--muted);font-size:12px;margin:10px 0 20px">Place an order using the dashboard form.</p>
+  <button class="order-button" onclick="go('dashboard');setTimeout(()=>document.getElementById('orderform').scrollIntoView({behavior:'smooth'}),100)">OPEN ORDER FORM</button>
+ </div>
+</section>
+
+<section class="page" id="services">
+ <div class="panel">
+  <h2>Our Services</h2>
+  <p style="color:var(--muted);font-size:12px;margin:10px 0">Explore available service categories.</p>
+  <div class="quick">
+   <button>Instagram</button><button>YouTube</button>
+   <button>Telegram</button><button>Facebook</button>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="orders">
+ <div class="panel"><h2>My Orders</h2><div id="allOrders" class="empty">No demo orders yet.</div></div>
+</section>
+
+<section class="page" id="funds">
+ <div class="panel">
+  <h2>💰 Add Funds</h2>
+  <p style="color:var(--muted);font-size:12px;margin:12px 0">Demo wallet balance: ₹0.00</p>
+  <div class="field"><label>Amount (₹)</label><input type="number" placeholder="Enter amount"></div>
+  <button class="order-button" onclick="notify('Payment gateway not connected')">CONTINUE</button>
+ </div>
+</section>
+
+<section class="page" id="api">
+ <div class="panel"><h2>API Integration</h2><p style="color:var(--muted);margin-top:12px;font-size:12px">Provider: StarOfSMM — https://starofsmm.com/api/v2</p><p id="apiStatus" style="color:var(--muted);margin-top:8px;font-size:12px">Checking API status…</p></div>
+</section>
+
+<section class="page" id="support">
+ <div class="panel"><h2>Support Center</h2><div class="field"><label>Your Message</label><input id="supportMessage" placeholder="Write your message"></div><button class="order-button" onclick="notify('Support backend not connected')">SEND MESSAGE</button></div>
+</section>
+
+<section class="page" id="tickets">
+ <div class="panel"><h2>Support Tickets</h2><p style="color:var(--muted);margin-top:10px">No tickets in this demo.</p></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="panel"><h2>My Profile</h2><p style="color:var(--muted);margin-top:12px">Demo User</p></div>
+</section>
+
+<section class="page" id="settings">
+ <div class="panel"><h2>Settings</h2><p style="color:var(--muted);margin-top:12px">JOHAN SMM preferences.</p></div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section class="page" id="admin">
+ <div class="panel" id="adminLogin">
+  <h2>👑 Admin Panel</h2>
+  <p style="color:var(--muted);font-size:12px;margin:10px 0">Owner login — yahan se services, orders aur API settings manage hoti hain.</p>
+  <div class="field"><label>Admin ID</label><input id="adminId" placeholder="admin"></div>
+  <div class="field"><label>Password</label><input id="adminPass" type="password" placeholder="Password"></div>
+  <button class="order-button" onclick="adminLogin()">LOGIN →</button>
+  <p style="color:#ffcf48;font-size:11px;margin-top:12px">⚠ Temporary login: admin / admin123 — pehli baar login ke baad Settings me password zaroor badlo.</p>
+ </div>
+
+ <div id="adminMain" style="display:none">
+  <div class="panel">
+   <div class="panel-title"><h3>👑 Admin Panel</h3><button onclick="adminLogout()">Logout</button></div>
+   <div class="quick" style="grid-template-columns:repeat(3,1fr)">
+    <button data-tab="services" class="admin-tabbtn active" onclick="adminTab('services')"><i class="fa-solid fa-key"></i>Services</button>
+    <button data-tab="orders" class="admin-tabbtn" onclick="adminTab('orders')"><i class="fa-solid fa-server"></i>Orders</button>
+    <button data-tab="settings" class="admin-tabbtn" onclick="adminTab('settings')"><i class="fa-solid fa-gear"></i>Settings</button>
+   </div>
+  </div>
+
+  <div class="panel admin-tab" id="tab-services" style="margin-top:14px">
+   <div class="panel-title"><h3>Services</h3><button onclick="syncServices()">⟳ Sync Services from Provider</button></div>
+   <p id="syncStatus" style="color:var(--muted);font-size:11px;margin-bottom:10px">StarOfSMM se services sync karo, ya neeche manually add karo. Prices ₹ per 1000 hain.</p>
+   <div class="form-row">
+    <div class="field"><label>Platform / Category</label><input id="f_platform" placeholder="Instagram"></div>
+    <div class="field"><label>Service Name</label><input id="f_name" placeholder="Instagram Followers"></div>
+   </div>
+   <div class="form-row">
+    <div class="field"><label>Provider Service ID</label><input id="f_providerId" placeholder="e.g. 123"></div>
+    <div class="field"><label>Provider Rate (₹/1000)</label><input id="f_rate" type="number" placeholder="0"></div>
+   </div>
+   <div class="form-row">
+    <div class="field"><label>Selling Price (₹/1000)</label><input id="f_price" type="number" placeholder="0"></div>
+    <div class="field"><label>Min – Max Quantity</label><div style="display:flex;gap:8px"><input id="f_min" type="number" placeholder="Min"><input id="f_max" type="number" placeholder="Max"></div></div>
+   </div>
+   <input type="hidden" id="f_id">
+   <button class="order-button" onclick="saveServiceForm()">SAVE SERVICE</button>
+   <button class="order-button" style="background:#1a2342;box-shadow:none;margin-top:8px" onclick="clearServiceForm()">CLEAR FORM</button>
+   <div style="overflow-x:auto;margin-top:14px">
+   <table class="admin-table">
+    <thead><tr><th>ID</th><th>Platform</th><th>Service</th><th>Provider ID</th><th>Price</th><th>Min–Max</th><th>Actions</th></tr></thead>
+    <tbody id="adminServiceRows"></tbody>
+   </table>
+   </div>
+  </div>
+
+  <div class="panel admin-tab" id="tab-orders" style="margin-top:14px;display:none">
+   <div class="panel-title"><h3>Orders</h3><button onclick="renderAdminOrders()">Refresh</button></div>
+   <div style="overflow-x:auto">
+   <table class="admin-table">
+    <thead><tr><th>ID</th><th>Service</th><th>Link</th><th>Qty</th><th>Total</th><th>Status</th><th>Send</th></tr></thead>
+    <tbody id="adminOrderRows"></tbody>
+   </table>
+   </div>
+  </div>
+
+  <div class="panel admin-tab" id="tab-settings" style="margin-top:14px;display:none">
+   <div class="panel-title"><h3>Settings</h3></div>
+   <div class="field"><label>Brand Name</label><input id="setBrand" placeholder="JOHAN"></div>
+   <div class="field"><label>Provider API URL</label><input id="setApiUrl" placeholder="https://starofsmm.com/api/v2"></div>
+   <div class="field"><label>API Key (StarOfSMM)</label><input id="setApiKey" type="password" placeholder="Paste your StarOfSMM API key here"></div>
+   <p style="color:#ffcf48;font-size:11px;margin:6px 0 12px">🔒 API key sirf is browser ke localStorage me save hoti hai — code ya GitHub repo me kabhi nahi jati. Chat me bhi kabhi mat bhejo.</p>
+   <div class="field"><label>Announcement Text</label><input id="setAnnounce" placeholder="e.g. Diwali Offer — 10% off on all services"></div>
+   <button class="order-button" onclick="saveAdminSettings()">SAVE SETTINGS</button>
+   <div class="panel-title" style="margin-top:22px"><h3>Change Admin Password</h3></div>
+   <div class="field"><label>Current Password</label><input id="cpCurrent" type="password"></div>
+   <div class="form-row">
+    <div class="field"><label>New Password</label><input id="cpNew" type="password"></div>
+    <div class="field"><label>Confirm New Password</label><input id="cpConfirm" type="password"></div>
+   </div>
+   <button class="order-button" onclick="changeAdminPass()">CHANGE PASSWORD</button>
+   <div class="panel-title" style="margin-top:22px"><h3>Backup</h3></div>
+   <div class="quick" style="grid-template-columns:1fr 1fr">
+    <button onclick="exportSettings()"><i class="fa-solid fa-download"></i>Export Backup</button>
+    <button onclick="document.getElementById('importFile').click()"><i class="fa-solid fa-upload"></i>Import Backup</button>
+   </div>
+   <input type="file" id="importFile" accept=".json" style="display:none" onchange="importSettings(event)">
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav">
+ <a class="active" onclick="go('dashboard',this)"><i class="fa-solid fa-house"></i>Home</a>
+ <a onclick="go('neworder',this)"><i class="fa-solid fa-cart-plus"></i>Order</a>
+ <a onclick="go('services',this)"><i class="fa-solid fa-layer-group"></i>Services</a>
+ <a onclick="go('orders',this)"><i class="fa-solid fa-server"></i>Orders</a>
+ <a onclick="go('admin',this)"><i class="fa-solid fa-crown"></i>Admin</a>
+ <a onclick="go('profile',this)"><i class="fa-solid fa-user"></i>Profile</a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// PARTICLES
+for(let i=0;i<28;i++){
+ let p=document.createElement('div');
+ p.className='particle';
+ p.style.left=Math.random()*100+'%';
+ p.style.animationDelay=(-Math.random()*15)+'s';
+ p.style.animationDuration=(9+Math.random()*12)+'s';
+ document.getElementById('particles').appendChild(p);
+}
+
+// NAVIGATION
+function go(id,el){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav a,.mobile-nav a').forEach(a=>a.classList.remove('active'));
+ if(el)el.classList.add('active');
+ const matching=[...document.querySelectorAll('.nav a,.mobile-nav a')].find(a=>
+ a.getAttribute('onclick')?.includes("'"+id+"'"));
+ if(matching)matching.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// TOAST
+let toastTimer;
+function notify(msg){
+ const t=document.getElementById('toast');
+ t.textContent=msg;t.classList.add('show');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ===== JOHAN PANEL — REAL API WIRING (StarOfSMM) =====
+// Provider API URL is public (not a secret) and may live in code.
+// The API KEY is NEVER in this file — the owner enters it in
+// Admin Panel → Settings; it is stored only in this browser's
+// localStorage (key "johan_settings") and never in the repo.
+const API_URL = "https://starofsmm.com/api/v2";
+const LS_SETTINGS = "johan_settings";
+const LS_SERVICES = "johan_services";
+const LS_ORDERS = "johan_orders";
+const LS_ADMIN_PASS = "johan_admin_pass";
+const DEFAULT_ADMIN = { id: "admin", pass: "admin123" }; // TEMPORARY — change it in Admin → Settings
+
+function getSettings(){
+  try { return JSON.parse(localStorage.getItem(LS_SETTINGS)) || {}; } catch(e){ return {}; }
+}
+function saveSettings(s){ localStorage.setItem(LS_SETTINGS, JSON.stringify(s)); }
+function getApiKey(){ return (getSettings().apiKey || "").trim(); }
+function getApiUrl(){ return (getSettings().apiUrl || API_URL).trim(); }
+function getServices(){
+  try { return JSON.parse(localStorage.getItem(LS_SERVICES)) || []; } catch(e){ return []; }
+}
+function saveServices(list){ localStorage.setItem(LS_SERVICES, JSON.stringify(list)); }
+function getOrders(){
+  try { return JSON.parse(localStorage.getItem(LS_ORDERS)) || []; } catch(e){ return []; }
+}
+function saveOrders(list){ localStorage.setItem(LS_ORDERS, JSON.stringify(list)); }
+function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+async function apiCall(params){
+  const body = new URLSearchParams(params);
+  const res = await fetch(getApiUrl(), {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString()
+  });
+  return res.json();
+}
+
+// CATEGORY + SERVICE DROPDOWNS (from configured services)
+function selectedService(){
+  const sel = document.getElementById('service');
+  if(!sel || !sel.value) return null;
+  return getServices().find(function(s){ return String(s.id) === sel.value; }) || null;
+}
+
+function initServices(){
+  const services = getServices().filter(function(s){ return s.active !== false; });
+  const catSel = document.getElementById('category');
+  const svcSel = document.getElementById('service');
+  const btn = document.getElementById('placeOrderBtn');
+  const est = document.getElementById('priceEstimate');
+  const ts = document.getElementById('totalServices');
+  if(ts) ts.textContent = services.length ? String(services.length) : "250+";
+  if(!services.length){
+    catSel.innerHTML = '<option>No services yet</option>';
+    svcSel.innerHTML = '<option value="">Services abhi set nahi hain</option>';
+    if(btn) btn.disabled = true;
+    if(est) est.textContent = 'Services abhi set nahi hain — Admin panel se sync karo';
+    return;
+  }
+  if(btn) btn.disabled = false;
+  const cats = [...new Set(services.map(function(s){ return s.platform; }))];
+  const currentCat = catSel.value;
+  catSel.innerHTML = '';
+  cats.forEach(function(c){
+    const o = document.createElement('option'); o.textContent = c; catSel.appendChild(o);
+  });
+  if(cats.includes(currentCat)) catSel.value = currentCat;
+  updateServices();
+}
+
+function updateServices(){
+  const cat = document.getElementById('category').value;
+  const services = getServices().filter(function(s){ return s.active !== false && s.platform === cat; });
+  const select = document.getElementById('service');
+  select.innerHTML = '';
+  services.forEach(function(s){
+    const o = document.createElement('option');
+    o.value = String(s.id);
+    o.textContent = s.name + ' — ₹' + s.price + '/1000';
+    select.appendChild(o);
+  });
+  updatePrice();
+}
+
+function updatePrice(){
+  const est = document.getElementById('priceEstimate');
+  if(!est) return;
+  const svc = selectedService();
+  const qty = Number(document.getElementById('quantity').value);
+  if(!svc){ est.textContent = 'Services abhi set nahi hain — Admin panel se sync karo'; return; }
+  if(!qty || qty < 1){ est.textContent = 'Total: enter quantity — ₹' + svc.price + ' per 1000'; return; }
+  const total = (qty / 1000) * Number(svc.price);
+  est.textContent = 'Total: ₹' + total.toFixed(2) + '  (' + qty + ' × ₹' + svc.price + '/1000)';
+}
+
+// ORDER ROWS (Recent Orders + My Orders)
+function statusClass(st){
+  if(!st) return 'pending';
+  const s = st.toLowerCase();
+  if(s.indexOf('complet') === 0) return 'completed';
+  if(s.indexOf('process') === 0) return 'processing';
+  if(s.indexOf('cancel') === 0) return 'cancelled';
+  return 'pending';
+}
+
+function orderRowEl(o){
+  const wrap = document.createElement('div');
+  wrap.className = 'order-row';
+  const idS = document.createElement('span'); idS.textContent = o.id;
+  const svcS = document.createElement('span'); svcS.textContent = o.service;
+  const qtyS = document.createElement('span'); qtyS.textContent = o.quantity;
+  const stS = document.createElement('span');
+  stS.className = 'pill ' + statusClass(o.status);
+  stS.textContent = o.status;
+  wrap.append(idS, svcS, qtyS, stS);
+  return wrap;
+}
+
+function renderOrders(){
+  const orders = getOrders();
+  const recent = document.getElementById('recent');
+  const all = document.getElementById('allOrders');
+  document.getElementById('total').textContent = orders.length;
+  document.getElementById('completed').textContent = orders.filter(function(o){ return o.status === 'Completed'; }).length;
+  if(recent){
+    recent.innerHTML = '';
+    if(!orders.length){ recent.innerHTML = '<div class="empty">No demo orders yet</div>'; }
+    else orders.slice(0,5).forEach(function(o){ recent.appendChild(orderRowEl(o)); });
+  }
+  if(all){
+    all.innerHTML = '';
+    if(!orders.length){ all.innerHTML = 'No demo orders yet.'; all.className = 'empty'; }
+    else { all.className = ''; orders.forEach(function(o){ all.appendChild(orderRowEl(o)); }); }
+  }
+}
+
+function addLocalOrder(o){
+  const orders = getOrders();
+  orders.unshift(o);
+  saveOrders(orders);
+  renderOrders();
+}
+
+// PLACE ORDER — real StarOfSMM API when configured, local fallback otherwise
+async function placeOrder(){
+  const svc = selectedService();
+  const link = document.getElementById('link').value.trim();
+  const quantity = Number(document.getElementById('quantity').value);
+  if(!svc){ notify('Services abhi set nahi hain — Admin panel se sync karo'); return; }
+  if(!link || !quantity || quantity < 1){ notify('Enter a valid URL and quantity'); return; }
+  try{
+    const u = new URL(link);
+    if(!['https:','http:'].includes(u.protocol)) throw Error();
+  }catch(e){ notify('Enter a valid public URL'); return; }
+  if(svc.min && quantity < Number(svc.min)){ notify('Minimum quantity is ' + svc.min); return; }
+  if(svc.max && quantity > Number(svc.max)){ notify('Maximum quantity is ' + svc.max); return; }
+
+  const btn = document.getElementById('placeOrderBtn');
+  if(btn) btn.disabled = true;
+  const orders = getOrders();
+  const localId = '#JOH' + String(orders.length + 1).padStart(4,'0');
+  const total = ((quantity / 1000) * Number(svc.price)).toFixed(2);
+  const key = getApiKey();
+  let status = 'Pending — admin will process';
+  let providerId = '';
+
+  if(key){
+    try{
+      const res = await apiCall({ key: key, action: 'add', service: svc.providerServiceId, link: link, quantity: quantity });
+      if(res && res.order){
+        providerId = String(res.order);
+        status = 'Processing';
+        notify('Order placed! Provider Order ID: ' + providerId);
+      } else if(res && res.error){
+        notify('Provider error: ' + res.error + ' — order saved locally');
+      } else {
+        notify('Order saved locally — admin will process it shortly');
+      }
+    }catch(e){
+      notify('API reachable nahi hui — order saved locally, admin will process');
+    }
+  } else {
+    notify('Order saved — admin will process it shortly (API key set nahi hai)');
+  }
+
+  addLocalOrder({ id: localId, providerOrderId: providerId, service: svc.name, providerServiceId: svc.providerServiceId, link: link, quantity: quantity, total: total, status: status, date: new Date().toISOString() });
+  document.getElementById('link').value = '';
+  document.getElementById('quantity').value = '';
+  updatePrice();
+  if(btn) btn.disabled = false;
+  if(navigator.vibrate) navigator.vibrate(30);
+}
+
+// BALANCE (real, when API key is set)
+async function fetchBalance(){
+  const key = getApiKey();
+  const balEl = document.getElementById('balanceVal');
+  const noteEl = document.getElementById('balanceNote');
+  const apiEl = document.getElementById('apiStatus');
+  if(!key){
+    if(apiEl) apiEl.textContent = 'API key set nahi hai — Admin Panel → Settings me key daalo, phir balance aur orders live honge.';
+    return;
+  }
+  try{
+    const res = await apiCall({ key: key, action: 'balance' });
+    if(res && typeof res.balance !== 'undefined'){
+      if(balEl) balEl.textContent = '₹' + Number(res.balance).toFixed(2);
+      if(noteEl) noteEl.textContent = 'StarOfSMM balance';
+      if(apiEl) apiEl.textContent = 'Connected — StarOfSMM API live hai. Balance: ₹' + Number(res.balance).toFixed(2);
+    } else if(res && res.error){
+      if(apiEl) apiEl.textContent = 'API error: ' + res.error + ' — key check karo (Admin Panel → Settings).';
+    }
+  }catch(e){
+    if(apiEl) apiEl.textContent = 'API reachable nahi hui (CORS/network) — orders local save honge, admin panel se process karo.';
+  }
+}
+
+// SEARCH
+function searchServices(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ if(!q)return;
+ const services = getServices().filter(function(s){ return s.active !== false; });
+ const svcMatch = services.find(function(s){ return (s.name || '').toLowerCase().includes(q) || (s.platform || '').toLowerCase().includes(q); });
+ if(svcMatch){
+  document.getElementById('category').value = svcMatch.platform;
+  updateServices();
+  document.getElementById('service').value = String(svcMatch.id);
+  updatePrice();
+  go('dashboard');
+  return;
+ }
+ const names=['Instagram','YouTube','Telegram','Facebook','TikTok'];
+ const found=names.find(n=>n.toLowerCase().includes(q));
+ if(found){
+  document.getElementById('category').value=found;
+  updateServices();
+  go('dashboard');
+ }
+}
+
+// ===== ADMIN PANEL =====
+function adminLoggedIn(){ return sessionStorage.getItem('johan_admin') === '1'; }
+function adminPass(){ return localStorage.getItem(LS_ADMIN_PASS) || DEFAULT_ADMIN.pass; }
+function adminId(){ return (getSettings().adminId || DEFAULT_ADMIN.id); }
+
+function refreshAdminView(){
+  if(adminLoggedIn()){
+    const l = document.getElementById('adminLogin'), m = document.getElementById('adminMain');
+    if(l && m){ l.style.display = 'none'; m.style.display = 'block'; renderAdminServices(); renderAdminOrders(); fillAdminSettings(); }
+  }
+}
+
+function adminLogin(){
+  const id = document.getElementById('adminId').value.trim();
+  const pw = document.getElementById('adminPass').value;
+  if(id === adminId() && pw === adminPass()){
+    sessionStorage.setItem('johan_admin','1');
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminMain').style.display = 'block';
+    renderAdminServices();
+    renderAdminOrders();
+    fillAdminSettings();
+    notify('Admin login successful');
+  } else {
+    notify('Wrong ID or password');
+  }
+}
+function adminLogout(){
+  sessionStorage.removeItem('johan_admin');
+  document.getElementById('adminMain').style.display = 'none';
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminPass').value = '';
+  go('dashboard');
+}
+function adminTab(name){
+  document.querySelectorAll('.admin-tabbtn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.admin-tab').forEach(function(t){ t.style.display = 'none'; });
+  document.getElementById('tab-' + name).style.display = 'block';
+  const btn = document.querySelector('[data-tab="' + name + '"]');
+  if(btn) btn.classList.add('active');
+}
+
+// ADMIN — SERVICES
+function renderAdminServices(){
+  const list = getServices();
+  const tb = document.getElementById('adminServiceRows');
+  if(!tb) return;
+  tb.innerHTML = '';
+  if(!list.length){ tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No services yet — Sync from Provider ya Add Service use karo</td></tr>'; return; }
+  list.forEach(function(s){
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + s.id + '</td><td>' + esc(s.platform) + '</td><td>' + esc(s.name) + '</td><td>' + esc(s.providerServiceId) + '</td><td>₹' + s.price + '</td><td>' + s.min + '–' + s.max + '</td>' +
+      '<td><button class="admin-btn small" onclick="editService(' + s.id + ')">Edit</button> ' +
+      '<button class="admin-btn small danger" onclick="deleteService(' + s.id + ')">Delete</button></td>';
+    tb.appendChild(tr);
+  });
+}
+function saveServiceForm(){
+  const id = document.getElementById('f_id').value;
+  const svc = {
+    id: id ? Number(id) : Date.now(),
+    platform: document.getElementById('f_platform').value.trim(),
+    name: document.getElementById('f_name').value.trim(),
+    providerServiceId: document.getElementById('f_providerId').value.trim(),
+    rate: Number(document.getElementById('f_rate').value) || 0,
+    price: Number(document.getElementById('f_price').value) || 0,
+    min: Number(document.getElementById('f_min').value) || 1,
+    max: Number(document.getElementById('f_max').value) || 100000,
+    active: true
+  };
+  if(!svc.platform || !svc.name || !svc.providerServiceId){ notify('Platform, Name aur Provider Service ID bharo'); return; }
+  const list = getServices();
+  const i = list.findIndex(function(s){ return s.id === svc.id; });
+  if(i >= 0) list[i] = svc; else list.push(svc);
+  saveServices(list);
+  clearServiceForm();
+  renderAdminServices();
+  initServices();
+  notify('Service saved');
+}
+function editService(id){
+  const s = getServices().find(function(x){ return x.id === id; });
+  if(!s) return;
+  document.getElementById('f_id').value = s.id;
+  document.getElementById('f_platform').value = s.platform;
+  document.getElementById('f_name').value = s.name;
+  document.getElementById('f_providerId').value = s.providerServiceId;
+  document.getElementById('f_rate').value = s.rate;
+  document.getElementById('f_price').value = s.price;
+  document.getElementById('f_min').value = s.min;
+  document.getElementById('f_max').value = s.max;
+  document.getElementById('f_name').focus();
+}
+function clearServiceForm(){
+  ['f_id','f_platform','f_name','f_providerId','f_rate','f_price','f_min','f_max'].forEach(function(i){ document.getElementById(i).value = ''; });
+}
+function deleteService(id){
+  if(!confirm('Delete this service?')) return;
+  saveServices(getServices().filter(function(s){ return s.id !== id; }));
+  renderAdminServices();
+  initServices();
+  notify('Service deleted');
+}
+async function syncServices(){
+  const key = getApiKey();
+  if(!key){ notify('Pehle Admin → Settings me API key daalo'); return; }
+  const status = document.getElementById('syncStatus');
+  if(status) status.textContent = 'Syncing services from StarOfSMM…';
+  try{
+    const res = await apiCall({ key: key, action: 'services' });
+    if(!Array.isArray(res)){ notify('Provider error: ' + (res && res.error ? res.error : 'unexpected response')); if(status) status.textContent = ''; return; }
+    const list = res.map(function(s, i){
+      return {
+        id: Date.now() + i,
+        providerServiceId: String(s.service),
+        platform: (s.category || 'Other'),
+        name: s.name,
+        rate: Number(s.rate) || 0,
+        price: Math.ceil((Number(s.rate) || 0) * 1.5 * 100) / 100,
+        min: Number(s.min) || 1,
+        max: Number(s.max) || 100000,
+        active: true
+      };
+    });
+    saveServices(list);
+    renderAdminServices();
+    initServices();
+    if(status) status.textContent = list.length + ' services synced from StarOfSMM. Prices = provider rate × 1.5 — Services tab me badal sakte ho.';
+    notify(list.length + ' services synced!');
+  }catch(e){
+    if(status) status.textContent = '';
+    notify('Sync failed — API reachable nahi hui (CORS/network). Services manually add karo.');
+  }
+}
+
+// ADMIN — ORDERS
+function renderAdminOrders(){
+  const tb = document.getElementById('adminOrderRows');
+  if(!tb) return;
+  const orders = getOrders();
+  tb.innerHTML = '';
+  if(!orders.length){ tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted)">No orders yet</td></tr>'; return; }
+  orders.forEach(function(o, idx){
+    const tr = document.createElement('tr');
+    const opts = ['Pending','Processing','Completed','Cancelled'].map(function(st){ return '<option' + (o.status === st ? ' selected' : '') + '>' + st + '</option>'; }).join('');
+    tr.innerHTML = '<td>' + esc(o.id) + '</td><td>' + esc(o.service) + '</td><td>' + esc(o.link) + '</td><td>' + o.quantity + '</td><td>₹' + o.total + '</td>' +
+      '<td><select class="admin-select" onchange="setOrderStatus(' + idx + ',this.value)">' + opts + '</select></td>' +
+      '<td><button class="admin-btn small" onclick="sendOrderToProvider(' + idx + ')">Send to Provider</button></td>';
+    tb.appendChild(tr);
+  });
+}
+function setOrderStatus(idx, st){
+  const orders = getOrders();
+  if(orders[idx]){ orders[idx].status = st; saveOrders(orders); renderOrders(); renderAdminOrders(); }
+}
+async function sendOrderToProvider(idx){
+  const key = getApiKey();
+  if(!key){ notify('Pehle Admin → Settings me API key daalo'); return; }
+  const orders = getOrders();
+  const o = orders[idx];
+  if(!o) return;
+  try{
+    const res = await apiCall({ key: key, action: 'add', service: o.providerServiceId, link: o.link, quantity: o.quantity });
+    if(res && res.order){
+      o.providerOrderId = String(res.order);
+      o.status = 'Processing';
+      saveOrders(orders);
+      renderOrders(); renderAdminOrders();
+      notify('Sent to provider! Order ID: ' + res.order);
+    } else {
+      notify('Provider error: ' + (res && res.error ? res.error : 'unknown'));
+    }
+  }catch(e){ notify('API reachable nahi hui — baad me phir try karo'); }
+}
+
+// ADMIN — SETTINGS
+function applyBrand(){
+  const b = (getSettings().brand || 'JOHAN').toUpperCase();
+  document.querySelectorAll('.brand h2').forEach(function(h){ h.innerHTML = b + ' <span>SMM PANEL</span>'; });
+  document.querySelectorAll('.hero h1 span').forEach(function(s){ s.textContent = b + ' SMM PANEL'; });
+}
+function fillAdminSettings(){
+  const s = getSettings();
+  document.getElementById('setBrand').value = s.brand || 'JOHAN';
+  document.getElementById('setApiUrl').value = s.apiUrl || API_URL;
+  document.getElementById('setApiKey').value = s.apiKey || '';
+  document.getElementById('setAnnounce').value = s.announce || '';
+}
+function saveAdminSettings(){
+  const s = getSettings();
+  s.brand = document.getElementById('setBrand').value.trim() || 'JOHAN';
+  s.apiUrl = document.getElementById('setApiUrl').value.trim() || API_URL;
+  s.apiKey = document.getElementById('setApiKey').value.trim();
+  s.announce = document.getElementById('setAnnounce').value.trim();
+  saveSettings(s);
+  applyBrand();
+  notify('Settings saved — API key sirf is browser me save hui hai');
+  fetchBalance();
+}
+function changeAdminPass(){
+  const cur = document.getElementById('cpCurrent').value;
+  const nw = document.getElementById('cpNew').value;
+  const cf = document.getElementById('cpConfirm').value;
+  if(cur !== adminPass()){ notify('Current password galat hai'); return; }
+  if(!nw || nw.length < 4){ notify('New password kam se kam 4 characters ka ho'); return; }
+  if(nw !== cf){ notify('New password match nahi kar raha'); return; }
+  localStorage.setItem(LS_ADMIN_PASS, nw);
+  document.getElementById('cpCurrent').value = '';
+  document.getElementById('cpNew').value = '';
+  document.getElementById('cpConfirm').value = '';
+  notify('Admin password changed');
+}
+function exportSettings(){
+  const data = { settings: getSettings(), services: getServices(), orders: getOrders() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'johan-panel-backup.json';
+  a.click();
+}
+function importSettings(ev){
+  const f = ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = function(){
+    try{
+      const data = JSON.parse(r.result);
+      if(data.settings) saveSettings(data.settings);
+      if(data.services) saveServices(data.services);
+      if(data.orders) saveOrders(data.orders);
+      applyBrand(); initServices(); renderOrders(); renderAdminServices(); renderAdminOrders(); fillAdminSettings(); fetchBalance();
+      notify('Backup imported');
+    }catch(e){ notify('Invalid backup file'); }
+  };
+  r.readAsText(f);
+}
+
+// INIT
+applyBrand();
+initServices();
+renderOrders();
+fetchBalance();
+refreshAdminView();
+(function(){
+  const ann = getSettings().announce;
+  if(ann) setTimeout(function(){ notify(ann); }, 800);
+})();
+</script>
 </body>
 </html>

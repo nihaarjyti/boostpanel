@@ -1,90 +1,65 @@
-# BoostPanel — Free SMM Panel (GitHub Pages)
+# JOHAN SMM PANEL — Free SMM Panel (GitHub Pages)
 
-A cool, dark, neon-gradient SMM panel with a storefront and an admin panel.
-Pure HTML/CSS/JS — no build step, no server needed. Free hosting on GitHub Pages.
+The owner's own design (single-file, sidebar + hero + stats + order form), wired to the
+real StarOfSMM provider API. Pure HTML/CSS/JS — no build step, no server needed.
+Free hosting on GitHub Pages.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Customer storefront: services, order form, track order, FAQ |
-| `admin.html` | Admin panel (login first): services, orders, settings |
-| `style.css` | All styling for both pages |
-| `app.js` | Storefront logic (services, orders, provider API calls) |
-| `admin.js` | Admin panel logic |
-| `config.js` | Placeholders only — **no secrets, no API key** |
+| `index.html` | The whole panel: customer dashboard + Admin Panel, self-contained |
 
-## 1. Put it on GitHub (free)
+## Provider
 
-1. Create a **public** repository on GitHub, e.g. `boostpanel` (or any name).
-2. Upload all files from this folder to the repo (root of the repo, not inside a subfolder).
-3. Go to **Settings → Pages** → under "Build and deployment", Source: **Deploy from a branch** → Branch: `main`, folder `/ (root)` → Save.
-4. Wait 1–2 minutes. Your panel is live at:
-   `https://<your-github-username>.github.io/<repo-name>/`
-5. Admin panel: same URL + `admin.html`
+- **StarOfSMM** — API URL: `https://starofsmm.com/api/v2` (public endpoint, in the code)
+- Currency: ₹ (INR)
+- Standard API pattern: `POST` as `application/x-www-form-urlencoded` with
+  `key` + `action=services` / `action=add` / `action=status` / `action=balance`
 
-## 2. First login (admin panel)
+## Deploy (GitHub Pages)
 
-- Open `admin.html` and log in with:
-  - **ID:** `admin`
-  - **Password:** `admin123`
-- **Change the password immediately:** Settings tab → Change Admin Password.
-  The default is temporary and only a basic lock — a static site has no real
-  server-side security, so do not rely on it alone for anything sensitive.
+1. Push `index.html` to the repo root (e.g. `nihaarjyti/boostpanel`, branch `main`).
+2. Repo → Settings → Pages → Deploy from a branch → `main` / `/ (root)` → Save.
+3. Live at `https://<username>.github.io/boostpanel/`
 
-## 3. Connect your SMM provider (API URL + key)
+## Admin login (temporary — change it!)
 
-1. In the admin panel, go to the **Settings** tab.
-2. Paste your provider's **API URL** (e.g. `https://provider.example.com/api/v2`)
-   and your **API Key**.
-3. Save. That is all — orders placed on the storefront will now also be sent
-   to your provider automatically (action=add), and Track Order will check the
-   live provider status (action=status).
+- Open the site → sidebar **Admin Panel** → ID `admin`, password `admin123`
+- After first login: Admin → Settings → Change Admin Password.
+- The login is only a basic lock stored in the browser — never use a personal password.
 
-Notes:
-- The panel uses the standard provider API pattern:
-  `POST <apiUrl>` with `application/x-www-form-urlencoded` body —
-  `key`, `action=add`, `service`, `link`, `quantity`.
-- If the provider's server blocks browser requests (CORS), the order is still
-  saved locally and you can send it manually from the Orders tab
-  ("Send to Provider") or process it on the provider's own dashboard.
-- If no API is configured, the panel works in **local mode**: orders are saved
-  in the browser and you fulfil them manually.
+## API key — how to enter it (never in chat, never in code)
 
-## 4. Customise it (no coding needed)
+1. Log in to the Admin Panel.
+2. Go to **Settings** → paste your StarOfSMM API key in the **API Key** field → Save.
+3. The key is stored **only in that browser's localStorage** (`johan_settings`).
+   It never goes into `index.html`, the git repo, or any chat.
 
-All from the Admin Panel — **Settings** tab:
-- **Brand name & tagline** — shown in the nav, hero and footer.
-- **Accent theme** — 5 neon gradients (violet-cyan, pink-orange, green-teal,
-  blue-indigo, red-gold).
-- **Announcement banner** — a message bar at the top of the storefront.
-- **Profit margin %** — "Apply Margin to All Services" recalculates every
-  selling price from its provider rate: `price = rate × (1 + margin/100)`.
+## Sync services
 
-**Services** tab: add, edit, delete or hide services (platform, name,
-description, provider rate, selling price per 1000, min/max quantity,
-provider service ID used for API orders).
+Admin → Services → **Sync Services from Provider**.
+This calls `action=services` and imports the provider list (service ID, name, rate,
+min/max, category). Selling prices default to provider rate × 1.5 — change them in
+the Services table. You can also add/edit/delete services manually there.
 
-**Orders** tab: see every customer order, change its status
-(Pending → Processing → Completed / Cancelled), and send it to the provider.
+## How orders work
 
-**Backup & Restore** (Settings tab): export everything as JSON, or import a
-backup file. Keep backup files private — they can contain your API key.
+- Customer places an order → if the API key is set, the panel calls `action=add`
+  and shows the provider order ID; balance is fetched live (`action=balance`).
+- If the key is not set, or the API call fails (e.g. browser CORS block), the order
+  is saved locally with status "Pending — admin will process" and the admin can
+  send it later from Admin → Orders → **Send to Provider**.
 
-## 5. Security — read this
+## What is still demo (intentionally)
 
-- **Never commit an API key to GitHub.** The key lives ONLY in the admin's
-  browser (localStorage) after you enter it in Settings. `config.js` contains
-  empty placeholders on purpose.
-- The admin login is a **basic client-side lock**. Anyone who can read the
-  repo can see how it works. For real protection, host the admin page
-  separately or put it behind a proper server login later.
-- Do not use a personal password as the admin password, and clear the API key
-  from Settings if you log in from a shared computer.
+- **Add Funds** — no payment gateway is connected.
+- **Support / Tickets** — no backend; messages are not sent anywhere.
+- **Top Services / stats** — the "250+" services fallback shows until services are synced.
 
-## Demo data
+## Security notes
 
-The panel ships with 16 demo services (Instagram, YouTube, TikTok, Facebook,
-Telegram, Spotify) with prices in ₹. Edit or delete them from the Admin Panel
-→ Services tab. Demo orders are stored in the visitor's own browser
-(localStorage) — they are not shared between devices.
+- Never commit an API key or the admin password to the repo. The repo is public.
+- The admin login is a basic browser-side lock, not real server security.
+- Orders and services live in the browser's localStorage; use Admin → Settings →
+  Export Backup to keep a JSON copy.
