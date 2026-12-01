@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — BoostPanel</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="admin-wrap">
+
+    <!-- ============ LOGIN ============ -->
+    <div id="login-screen">
+      <div class="panel login-card">
+        <div class="brand" style="justify-content: center; margin-bottom: 8px;">
+          <span class="brand-mark">B</span><span data-brand>BoostPanel</span>
+        </div>
+        <h2 style="text-align: center;">Admin Login</h2>
+        <p class="sub" style="text-align: center;">Sign in to manage services, orders and settings.</p>
+
+        <div class="warning-banner">
+          <strong>Temporary login:</strong> default ID is <strong>admin</strong> and password is <strong>admin123</strong>.
+          This is only a basic lock for a static site. Change the password in Settings &rarr; Change Admin Password
+          right after your first login, and never rely on this lock alone for anything sensitive.
+        </div>
+
+        <form id="login-form">
+          <label for="login-id">Admin ID</label>
+          <input type="text" id="login-id" placeholder="admin" autocomplete="username" required>
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password" required>
+          <p class="form-note hidden" id="login-error" style="color: #f87171;"></p>
+          <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-block">Log In</button>
+          </div>
+        </form>
+        <p class="form-note" style="text-align: center; margin-top: 16px;"><a href="index.html" style="color: var(--accent-2);">&larr; Back to storefront</a></p>
+      </div>
+    </div>
+
+    <!-- ============ DASHBOARD ============ -->
+    <div id="admin-screen" class="hidden">
+      <div class="admin-head">
+        <div>
+          <h1><span class="grad-text">Admin Panel</span></h1>
+          <p style="color: var(--muted);">Welcome back — <span id="admin-brand">BoostPanel</span></p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a class="btn btn-ghost btn-small" href="index.html">View Storefront</a>
+          <button class="btn btn-small" id="logout-btn">Logout</button>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num" id="stat-services">0</div><div class="lbl">Total Services</div></div>
+        <div class="stat-card"><div class="num" id="stat-pending">0</div><div class="lbl">Pending Orders</div></div>
+        <div class="stat-card"><div class="num" id="stat-completed">0</div><div class="lbl">Completed Orders</div></div>
+        <div class="stat-card"><div class="num" id="stat-revenue">₹0</div><div class="lbl">Revenue (Completed)</div></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab active" data-admin-tab="services">Services</button>
+        <button class="tab" data-admin-tab="orders">Orders</button>
+        <button class="tab" data-admin-tab="settings">Settings</button>
+      </div>
+
+      <!-- ===== Services tab ===== -->
+      <div class="admin-tab-panel" data-panel="services">
+        <div class="panel">
+          <h2>Add / Edit Service</h2>
+          <p class="sub">Services are saved in this browser and shown on the storefront immediately.</p>
+          <form id="service-form">
+            <div class="form-grid">
+              <div>
+                <label for="svc-platform">Platform</label>
+                <select id="svc-platform">
+                  <option>Instagram</option>
+                  <option>YouTube</option>
+                  <option>TikTok</option>
+                  <option>Facebook</option>
+                  <option>Telegram</option>
+                  <option>Spotify</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="svc-name">Service Name</label>
+                <input type="text" id="svc-name" placeholder="e.g. Instagram Followers" required>
+              </div>
+              <div class="full">
+                <label for="svc-desc">Description</label>
+                <input type="text" id="svc-desc" placeholder="Short description shown on the service card">
+              </div>
+              <div>
+                <label for="svc-rate">Provider Rate (₹ / 1000)</label>
+                <input type="number" id="svc-rate" min="0" step="0.01" placeholder="e.g. 45">
+              </div>
+              <div>
+                <label for="svc-price">Selling Price (₹ / 1000)</label>
+                <input type="number" id="svc-price" min="0" step="0.01" placeholder="e.g. 89" required>
+              </div>
+              <div>
+                <label for="svc-min">Min Quantity</label>
+                <input type="number" id="svc-min" min="1" step="1" placeholder="100" required>
+              </div>
+              <div>
+                <label for="svc-max">Max Quantity</label>
+                <input type="number" id="svc-max" min="1" step="1" placeholder="100000" required>
+              </div>
+              <div class="full">
+                <label for="svc-provider-id">Provider Service ID (for API orders — optional)</label>
+                <input type="text" id="svc-provider-id" placeholder="The service ID from your SMM provider, e.g. 1234">
+              </div>
+            </div>
+            <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="submit" class="btn" id="svc-save">Add Service</button>
+              <button type="button" class="btn btn-ghost hidden" id="svc-cancel">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel" style="margin-top: 20px;">
+          <h2>All Services</h2>
+          <p class="sub">Toggle a service off to hide it from the storefront without deleting it.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service</th>
+                  <th>Description</th>
+                  <th>Provider Rate</th>
+                  <th>Selling Price</th>
+                  <th>Min – Max</th>
+                  <th>Active</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="services-body"></tbody>
+            </table>
+          </div>
+          <p class="empty-note hidden" id="services-empty">No services yet — add your first service above.</p>
+        </div>
+      </div>
+
+      <!-- ===== Orders tab ===== -->
+      <div class="admin-tab-panel hidden" data-panel="orders">
+        <div class="panel">
+          <h2>Customer Orders</h2>
+          <p class="sub">Orders placed on the storefront appear here. Change the status, or send an order to your provider with one click (needs the API URL and key in Settings).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Service / Link</th>
+                  <th>Qty</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+          </div>
+          <p class="empty-note hidden" id="orders-empty">No orders yet. Orders placed on the storefront will show up here.</p>
+        </div>
+      </div>
+
+      <!-- ===== Settings tab ===== -->
+      <div class="admin-tab-panel hidden" data-panel="settings">
+        <div class="panel">
+          <h2>Panel Settings</h2>
+          <p class="sub">Brand, theme, announcement and provider API. Everything is saved in this browser only.</p>
+          <form id="settings-form">
+            <div class="form-grid">
+              <div>
+                <label for="set-brand">Brand Name</label>
+                <input type="text" id="set-brand" placeholder="BoostPanel">
+              </div>
+              <div>
+                <label for="set-tagline">Tagline</label>
+                <input type="text" id="set-tagline" placeholder="Grow every platform. One panel, every service.">
+              </div>
+              <div class="full">
+                <label for="set-announcement">Announcement Banner (leave empty to hide)</label>
+                <input type="text" id="set-announcement" placeholder="e.g. Flat 10% off on all Instagram services this week!">
+              </div>
+              <div>
+                <label for="set-margin">Profit Margin (%)</label>
+                <input type="number" id="set-margin" min="0" step="1" placeholder="100">
+              </div>
+              <div style="display: flex; align-items: flex-end;">
+                <button type="button" class="btn btn-ghost" id="apply-margin" style="margin-top: 14px;">Apply Margin to All Services</button>
+              </div>
+            </div>
+
+            <label>Accent Theme</label>
+            <div class="swatches" id="accent-swatches"></div>
+
+            <label for="set-api-url" style="margin-top: 22px;">Provider API URL</label>
+            <input type="url" id="set-api-url" placeholder="https://your-provider.com/api/v2">
+
+            <label for="set-api-key">Provider API Key</label>
+            <input type="password" id="set-api-key" placeholder="Paste your provider API key here" autocomplete="off">
+            <p class="form-note" id="api-key-note">No API key saved yet. Enter it above — it stays in this browser only.</p>
+            <p class="form-note" style="color: #fbbf24;">Security: the API key is stored ONLY in this browser's localStorage. It is never written into any file, never committed to GitHub, and never sent anywhere except to the provider URL above. Clear it from Settings if you use a shared computer.</p>
+
+            <div style="margin-top: 20px;">
+              <button type="submit" class="btn">Save Settings</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel" style="margin-top: 20px;">
+          <h2>Change Admin Password</h2>
+          <p class="sub">The new password is saved in this browser only. Do it right after your first login.</p>
+          <form id="pw-form">
+            <div class="form-grid">
+              <div>
+                <label for="pw-current">Current Password</label>
+                <input type="password" id="pw-current" required autocomplete="current-password">
+              </div>
+              <div>
+                <label for="pw-new">New Password (min 6 characters)</label>
+                <input type="password" id="pw-new" required autocomplete="new-password">
+              </div>
+              <div class="full">
+                <label for="pw-confirm">Confirm New Password</label>
+                <input type="password" id="pw-confirm" required autocomplete="new-password">
+              </div>
+            </div>
+            <div style="margin-top: 20px;">
+              <button type="submit" class="btn">Change Password</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel" style="margin-top: 20px;">
+          <h2>Backup &amp; Restore</h2>
+          <p class="sub">Export everything (settings, services, orders) as a JSON file, or restore from a backup. The backup can contain your API key — store it safely and never share it.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn" id="export-btn">Export Backup (JSON)</button>
+            <label class="btn btn-ghost" for="import-file" style="margin: 0;">Import Backup</label>
+            <input type="file" id="import-file" accept="application/json" class="hidden">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
