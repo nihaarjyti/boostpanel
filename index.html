@@ -760,7 +760,11 @@ font-size:9px;min-width:50px;cursor:pointer;
    <div class="field"><label>Brand Name</label><input id="setBrand" placeholder="JOHAN"></div>
    <div class="field"><label>Provider API URL</label><input id="setApiUrl" placeholder="https://starofsmm.com/api/v2"></div>
    <div class="field"><label>API Key (StarOfSMM)</label><input id="setApiKey" type="password" placeholder="Paste your StarOfSMM API key here"></div>
-   <p style="color:#ffcf48;font-size:11px;margin:6px 0 12px">🔒 API key sirf is browser ke localStorage me save hoti hai — code ya GitHub repo me kabhi nahi jati. Chat me bhi kabhi mat bhejo.</p>
+   <p style="color:#ffcf48;font-size:11px;margin:6px 0 12px">🔒 Needed only for direct mode. If you use the Worker proxy, leave this empty — the key lives in the Worker, not in your browser.</p>
+   <div class="field"><label>Proxy URL (Cloudflare Worker — optional)</label><input id="setProxyUrl" placeholder="https://johan-smm.<subdomain>.workers.dev"></div>
+   <p style="color:#b9a2ff;font-size:11px;margin:6px 0 12px">Optional — free Cloudflare Worker URL. Needed because browsers block direct calls to StarOfSMM (CORS). When set, the panel talks to your Worker instead, and the API key is NOT needed in this browser.</p>
+   <button class="order-button" onclick="testConnection()" style="margin-bottom:8px">TEST CONNECTION</button>
+   <p id="connStatus" style="font-size:11px;color:var(--muted);margin:0 0 12px"></p>
    <div class="field"><label>Announcement Text</label><input id="setAnnounce" placeholder="e.g. Diwali Offer — 10% off on all services"></div>
    <button class="order-button" onclick="saveAdminSettings()">SAVE SETTINGS</button>
    <div class="panel-title" style="margin-top:22px"><h3>Change Admin Password</h3></div>
@@ -844,6 +848,7 @@ function getSettings(){
 function saveSettings(s){ localStorage.setItem(LS_SETTINGS, JSON.stringify(s)); }
 function getApiKey(){ return (getSettings().apiKey || "").trim(); }
 function getApiUrl(){ return (getSettings().apiUrl || API_URL).trim(); }
+function getProxyUrl(){ return (getSettings().proxyUrl || "").trim(); }
 function getServices(){
   try { return JSON.parse(localStorage.getItem(LS_SERVICES)) || []; } catch(e){ return []; }
 }
@@ -855,6 +860,24 @@ function saveOrders(list){ localStorage.setItem(LS_ORDERS, JSON.stringify(list))
 function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
 async function apiCall(params){
+  const proxy = getProxyUrl();
+  if(proxy){
+    // PROXY MODE: the Cloudflare Worker holds the API key server-side.
+    // Send only the action + order fields as JSON, WITHOUT the key.
+    // The Worker adds the key and forwards to StarOfSMM.
+    const body = {};
+    ['action','service','link','quantity','order'].forEach(function(k){
+      if(params[k] !== undefined && params[k] !== '' && params[k] !== null) body[k] = params[k];
+    });
+    const res = await fetch(proxy, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    return res.json();
+  }
+  // DIRECT MODE: form-encoded POST with the key to the provider.
+  // Browsers usually block this (CORS) — use the Worker proxy instead.
   const body = new URLSearchParams(params);
   const res = await fetch(getApiUrl(), {
     method: "POST",
@@ -990,10 +1013,11 @@ async function placeOrder(){
   const localId = '#JOH' + String(orders.length + 1).padStart(4,'0');
   const total = ((quantity / 1000) * Number(svc.price)).toFixed(2);
   const key = getApiKey();
+  const useApi = key || getProxyUrl();
   let status = 'Pending — admin will process';
   let providerId = '';
 
-  if(key){
+  if(useApi){
     try{
       const res = await apiCall({ key: key, action: 'add', service: svc.providerServiceId, link: link, quantity: quantity });
       if(res && res.order){
@@ -1023,11 +1047,12 @@ async function placeOrder(){
 // BALANCE (real, when API key is set)
 async function fetchBalance(){
   const key = getApiKey();
+  const proxy = getProxyUrl();
   const balEl = document.getElementById('balanceVal');
   const noteEl = document.getElementById('balanceNote');
   const apiEl = document.getElementById('apiStatus');
-  if(!key){
-    if(apiEl) apiEl.textContent = 'API key set nahi hai — Admin Panel → Settings me key daalo, phir balance aur orders live honge.';
+  if(!key && !proxy){
+    if(apiEl) apiEl.textContent = 'API key ya Proxy URL set nahi hai — Admin Panel → Settings me key ya Worker URL daalo, phir balance aur orders live honge.';
     return;
   }
   try{
@@ -1040,7 +1065,36 @@ async function fetchBalance(){
       if(apiEl) apiEl.textContent = 'API error: ' + res.error + ' — key check karo (Admin Panel → Settings).';
     }
   }catch(e){
-    if(apiEl) apiEl.textContent = 'API reachable nahi hui (CORS/network) — orders local save honge, admin panel se process karo.';
+    if(apiEl) apiEl.textContent = proxy ? 'Worker/Proxy reachable nahi hua — Proxy URL check karo (Admin Panel → Settings).' : 'API reachable nahi hui (CORS/network) — orders local save honge, admin panel se process karo.';
+  }
+}
+
+// TEST CONNECTION (Admin → Settings) — calls action=balance via apiCall
+async function testConnection(){
+  const el = document.getElementById('connStatus');
+  const key = getApiKey();
+  const proxy = getProxyUrl();
+  if(!key && !proxy){
+    if(el) el.textContent = 'Pehle API key ya Proxy URL daalo, phir Test karo.';
+    notify('API key ya Proxy URL set nahi hai');
+    return;
+  }
+  if(el) el.textContent = 'Testing connection…';
+  try{
+    const res = await apiCall({ key: key, action: 'balance' });
+    if(res && typeof res.balance !== 'undefined'){
+      if(el) el.textContent = 'Connected — StarOfSMM balance: ₹' + Number(res.balance).toFixed(2);
+      notify('Connected! Balance: ₹' + Number(res.balance).toFixed(2));
+    } else if(res && res.error){
+      if(el) el.textContent = 'API error: ' + res.error;
+      notify('API error: ' + res.error);
+    } else {
+      if(el) el.textContent = 'Unexpected response from provider.';
+      notify('Unexpected response');
+    }
+  }catch(e){
+    if(el) el.textContent = proxy ? 'Connection failed — Worker/Proxy reachable nahi hua. Proxy URL check karo.' : 'Connection failed — API reachable nahi hui (CORS/network). Worker proxy use karo (README dekho).';
+    notify('Connection failed');
   }
 }
 
@@ -1172,7 +1226,8 @@ function deleteService(id){
 }
 async function syncServices(){
   const key = getApiKey();
-  if(!key){ notify('Pehle Admin → Settings me API key daalo'); return; }
+  const proxy = getProxyUrl();
+  if(!key && !proxy){ notify('Pehle Admin → Settings me API key ya Proxy URL daalo'); return; }
   const status = document.getElementById('syncStatus');
   if(status) status.textContent = 'Syncing services from StarOfSMM…';
   try{
@@ -1198,7 +1253,8 @@ async function syncServices(){
     notify(list.length + ' services synced!');
   }catch(e){
     if(status) status.textContent = '';
-    notify('Sync failed — API reachable nahi hui (CORS/network). Services manually add karo.');
+    if(proxy) notify('Sync failed — Worker/Proxy reachable nahi hua. Proxy URL check karo.');
+    else notify('Sync failed — API reachable nahi hui (CORS/network). Services manually add karo.');
   }
 }
 
@@ -1224,7 +1280,7 @@ function setOrderStatus(idx, st){
 }
 async function sendOrderToProvider(idx){
   const key = getApiKey();
-  if(!key){ notify('Pehle Admin → Settings me API key daalo'); return; }
+  if(!key && !getProxyUrl()){ notify('Pehle Admin → Settings me API key ya Proxy URL daalo'); return; }
   const orders = getOrders();
   const o = orders[idx];
   if(!o) return;
@@ -1253,6 +1309,7 @@ function fillAdminSettings(){
   document.getElementById('setBrand').value = s.brand || 'JOHAN';
   document.getElementById('setApiUrl').value = s.apiUrl || API_URL;
   document.getElementById('setApiKey').value = s.apiKey || '';
+  document.getElementById('setProxyUrl').value = s.proxyUrl || '';
   document.getElementById('setAnnounce').value = s.announce || '';
 }
 function saveAdminSettings(){
@@ -1260,6 +1317,7 @@ function saveAdminSettings(){
   s.brand = document.getElementById('setBrand').value.trim() || 'JOHAN';
   s.apiUrl = document.getElementById('setApiUrl').value.trim() || API_URL;
   s.apiKey = document.getElementById('setApiKey').value.trim();
+  s.proxyUrl = document.getElementById('setProxyUrl').value.trim();
   s.announce = document.getElementById('setAnnounce').value.trim();
   saveSettings(s);
   applyBrand();
